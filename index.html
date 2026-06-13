@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 菁英獲客實戰班 · PART 1 短影音獲客腳本（Standalone 版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(()=>{document.body.setAttribute('data-fonts-ready','1');});
+    } else { document.body.setAttribute('data-fonts-ready','1'); }
+  });
+</script>
+<style>
+:root{--sky:#6ED0EE;--deep:#3BA8D0;--ink:#0F2A38;--mute:#5A7785;--bg:#F4FBFE;--paper:#FFFFFF;--line:#D6EAF2;--accent:#FF8A3D;--ok:#22A06B;--warn:#E8B931;--gold:#F0A500;--code-bg:#0F2A38;--code-text:#E6F4FA;--code-key:#6ED0EE;--code-str:#FFCB7B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);scroll-behavior:smooth;-webkit-font-feature-settings:"palt";font-feature-settings:"palt"}
+body{overflow-x:hidden}
+.deck{position:relative;width:100%;min-height:100vh}
+.slide{width:100%;min-height:100vh;padding:48px 72px 96px;display:none;flex-direction:column;background:var(--paper);page-break-after:always}
+.slide.active{display:flex;animation:fadeIn .25s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.s-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--line);margin-bottom:24px;font-size:13px;color:var(--mute);letter-spacing:1px}
+.s-head .brand{font-weight:700;color:var(--deep)}
+.s-head .pg{font-variant-numeric:tabular-nums}
+h1.title{font-size:64px;line-height:1.1;font-weight:900;color:var(--ink);margin-bottom:18px;letter-spacing:-1px}
+h2.h{font-size:34px;line-height:1.2;font-weight:800;margin-bottom:6px;color:var(--ink)}
+h3.sub{font-size:17px;font-weight:500;color:var(--mute);margin-bottom:20px;line-height:1.5}
+h4{font-size:18px;font-weight:700;color:var(--deep);margin:18px 0 8px}
+p{font-size:15px;line-height:1.7;margin-bottom:8px}
+ul,ol{margin:6px 0 10px 22px}
+li{font-size:14px;line-height:1.7;margin-bottom:3px}
+strong{color:var(--ink)}
+.lead{font-size:18px;line-height:1.7;color:var(--ink)}
+.muted{color:var(--mute)}
+.cover{justify-content:center;align-items:flex-start;padding:96px 96px;background:linear-gradient(135deg,#EAF7FC 0%,#FFFFFF 60%,#F4FBFE 100%)}
+.cover .badge{display:inline-block;background:var(--deep);color:white;padding:6px 14px;border-radius:99px;font-size:13px;letter-spacing:2px;margin-bottom:24px}
+.cover h1{font-size:84px;line-height:.95;letter-spacing:-2px;margin-bottom:24px;font-weight:900}
+.cover .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;width:100%;font-size:14px;color:var(--mute)}
+.cover .meta b{color:var(--ink);font-weight:700;font-size:16px}
+.part-divider{justify-content:center;align-items:center;background:linear-gradient(135deg,var(--deep) 0%,#246F8F 100%);color:white;text-align:center}
+.part-divider .num{font-size:120px;font-weight:900;line-height:1;letter-spacing:-4px;color:rgba(255,255,255,.18)}
+.part-divider h1{font-size:60px;font-weight:800;margin-top:-30px}
+.part-divider p{font-size:19px;color:rgba(255,255,255,.85);margin-top:12px;max-width:760px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.card .tag{display:inline-block;background:var(--sky);color:var(--ink);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px;letter-spacing:1px}
+.card h5{font-size:16px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.card p{font-size:13.5px;color:var(--mute);line-height:1.55}
+.callout{background:#EAF7FC;border-left:4px solid var(--deep);padding:12px 16px;border-radius:6px;margin:12px 0;font-size:14px;line-height:1.65}
+.callout.warn{background:#FFF7E6;border-left-color:var(--warn)}
+.callout.ok{background:#E7F7EF;border-left-color:var(--ok)}
+.callout.accent{background:#FFF1E6;border-left-color:var(--accent)}
+.callout.gold{background:#FFF8DC;border-left-color:var(--gold);font-weight:600;color:#6b4500}
+.deliver{background:#E7F7EF;border:1.5px solid #B0E2C7;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px}
+.deliver .ck{color:var(--ok);font-weight:800;margin-right:6px}
+.code{background:var(--code-bg);color:var(--code-text);border-radius:10px;padding:18px 20px;font-family:"JetBrains Mono","Noto Sans TC","SF Mono",Menlo,Consolas,"PingFang TC",monospace;font-size:11.5px;line-height:1.6;overflow-x:auto;overflow-y:auto;max-height:340px;white-space:pre-wrap;margin:12px 0;position:relative;box-shadow:0 6px 28px -16px rgba(15,42,56,.45)}
+.code .label{position:absolute;top:8px;right:12px;font-size:10px;color:var(--code-key);letter-spacing:2px;text-transform:uppercase}
+.code .copy{position:absolute;top:8px;right:90px;font-size:10px;color:var(--code-text);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:5px;padding:2px 9px;cursor:pointer;font-family:inherit}
+.code .copy:hover{background:rgba(255,255,255,.18)}
+.code b{color:var(--code-key);font-weight:600}
+.code i{color:var(--code-str);font-style:normal}
+.code .c{color:#7DA9BD}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;line-height:1.5;vertical-align:top}
+th{background:#EAF7FC;color:var(--deep);font-weight:700;font-size:12.5px;letter-spacing:1px}
+.transcript{background:#F8F9FA;border:1px solid var(--line);border-left:3px solid var(--deep);padding:12px 14px;border-radius:6px;font-size:13.5px;line-height:1.7;color:var(--ink);margin:10px 0;font-style:italic}
+.section-block{background:#F8FBFD;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.section-block .head{font-weight:800;color:var(--deep);font-size:14px;margin-bottom:6px;letter-spacing:1px}
+.section-block.knowledge{border-left:5px solid var(--sky)}
+.section-block.example{border-left:5px solid var(--gold);background:#FFFBEC}
+.section-block.prompt{border-left:5px solid var(--ok);background:#F0FBF5}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(15,42,56,.92);backdrop-filter:blur(8px);color:white;border-radius:99px;padding:8px 16px;display:flex;align-items:center;gap:10px;font-size:13px;z-index:100;box-shadow:0 12px 40px -10px rgba(15,42,56,.4)}
+.nav button{background:transparent;border:1px solid rgba(255,255,255,.25);color:white;border-radius:99px;width:32px;height:32px;cursor:pointer;font-size:14px}
+.nav button:hover{background:rgba(255,255,255,.18)}
+.nav .pgnum{font-variant-numeric:tabular-nums;min-width:60px;text-align:center;letter-spacing:1px}
+.nav .toc-btn{padding:0 12px;width:auto;font-size:12px;letter-spacing:1px}
+.nav .pbar{height:3px;background:rgba(255,255,255,.18);border-radius:99px;width:120px;overflow:hidden}
+.nav .pbar i{display:block;height:100%;background:var(--sky);width:0;transition:.3s}
+.toc{position:fixed;inset:0;background:rgba(15,42,56,.95);backdrop-filter:blur(12px);z-index:200;display:none;padding:60px 80px;overflow-y:auto;color:white}
+.toc.open{display:block}
+.toc h2{font-size:32px;margin-bottom:24px;color:white}
+.toc ul{list-style:none;margin:0;columns:2;column-gap:48px}
+.toc li{padding:7px 0;cursor:pointer;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.08);break-inside:avoid;color:rgba(255,255,255,.9)}
+.toc li:hover{color:var(--sky)}
+.toc li .pn{display:inline-block;width:36px;color:var(--sky);font-variant-numeric:tabular-nums;font-weight:700}
+.toc .close{position:absolute;top:24px;right:24px;background:transparent;border:1px solid rgba(255,255,255,.3);color:white;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:20px}
+.toc h3{font-size:13px;color:var(--sky);text-transform:uppercase;letter-spacing:2px;margin:20px 0 8px}
+@page{size:A4 landscape;margin:0}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}.nav,.toc{display:none!important}.slide{display:flex!important;page-break-after:always;break-after:page;min-height:auto;height:210mm;width:297mm;padding:16mm 20mm;overflow:hidden}.slide:last-child{page-break-after:auto}.cover{padding:24mm 28mm}body{background:white;margin:0}.deck{width:auto}h1.title{font-size:50px}.cover h1{font-size:60px}h2.h{font-size:26px}.code{font-size:11px;line-height:1.55;padding:12px 14px;box-shadow:none;break-inside:avoid}.code .copy{display:none}table{font-size:11.5px;break-inside:avoid}th,td{padding:5px 8px}.row,.row3{break-inside:avoid}.deliver,.callout,.section-block,.transcript{break-inside:avoid;font-size:12px}li{font-size:12.5px}}
+@media (max-width:900px){.slide{padding:32px 24px 80px}h1.title{font-size:42px}.cover h1{font-size:54px}.row,.row3{grid-template-columns:1fr}.toc ul{columns:1}}
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+<!-- ============ 01 · 封面 ============ -->
+<section class="slide cover active">
+  <span class="badge">VIRALARC AI × 945AI · v5.0 · 獲客菁英版</span>
+  <h1>AI 獲客菁英<br><span style="background:linear-gradient(90deg,var(--sky),var(--deep));-webkit-background-clip:text;color:transparent">實戰班</span></h1>
+  <p class="lead" style="max-width:720px;color:var(--mute)">一小時，把個人創業者最缺的三件事補齊：<br>① 短影音腳本寫得出來（Hook → 結構 → CTA）<br>② AI 廣告做得出來（9 風格 × 3 變體 = 27 個 prompt）<br>③ 第一個客戶找得到（陌生開發三招）</p>
+  <div class="meta">
+    <div>
+      <b>講師｜林子崴 Elvis</b><br>
+      ViralArc AI 共同創辦人 · 3 億流量操盤手 · 15+ NBA 球星品牌<br>
+      20 歲那年接 30+ 案、淨利破百萬
+    </div>
+    <div style="text-align:right">
+      <b>v5.0</b><br>2026-05-22
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · 課程地圖 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">VIRALARC AI × 945AI</span><span class="pg">02 / 30</span></div>
+  <h2 class="h">課程地圖｜一小時，三大主題</h2>
+  <h3 class="sub">每堂固定 3 段結構：① 📚 知識 → ② 🔍 範例拆解 → ③ 🤖 AI 提示詞</h3>
+
+  <div class="row3">
+    <div class="card"><span class="tag">PART 1 · 25 分</span><h5>短影音獲客腳本</h5>
+      <p>腳本三層架構：<b>Hook 6 種 → 結構 5 種 → CTA 3 種</b>。再教你怎麼依定位排「一個月 4 支」：2 專業 + 1 個人故事 + 1 高轉化導流。</p></div>
+    <div class="card"><span class="tag">PART 2 · 20 分</span><h5>AI 廣告創意（27 個提示詞）</h5>
+      <p>連 Higgsfield MCP + 4 工具地圖 + <b>9 種廣告風格 × 3 變體</b> = 27 個可直接套用的 prompt。每個附「適合場景 / 適合業主 / 獲客關鍵」。</p></div>
+    <div class="card"><span class="tag">PART 3 · 20 分</span><h5>陌生開發找第一個客戶</h5>
+      <p>三大方法（冷郵件 / 冷電話 / 現場陌生開發）+ Elvis 萬用模板 + 10 大拒絕應對 + <b>30 天找到第一個客戶</b>行動清單。</p></div>
+  </div>
+
+  <div class="section-block knowledge"><div class="head">💎 三件鐵則（貫穿全課程）</div>
+  ① <b>全中文範例對白</b>：5 產業實證範例（保養 / 課程 / 餐廳 / 健身 / 自媒體）<br>
+  ② 所有 AI 提示詞來自<b>已部署 Skill</b>（content-scripter / content-scripter / marketing-studio-director / gpt-image-2-director）<br>
+  ③ 模型分工：<b>Nanobanana 鎖臉</b> · <b>GPT Image 2 出圖</b> · <b>Seedance 主力影片</b> · <b>Kling 電影感</b></div>
+
+  <div class="deliver"><span class="ck">✅</span><b>完成這堂課，你會帶走：</b>6 種 Hook 模板 + 5 種結構公式 + 3 種 CTA + 一個月 4 支腳本排程 + 27 個 AI 廣告 prompt + 冷郵件/冷電話/現場開發 SOP + 30 天找到第一個客戶清單</div>
+</section>
+
+<!-- ============ 03 · PART 1 DIVIDER ============ -->
+<section class="slide part-divider">
+  <div class="num">01</div>
+  <h1>短影音獲客腳本</h1>
+  <p>腳本三層架構：<b>Hook（鉤住）→ 結構（撐住）→ CTA（收網）</b><br>學完你會知道：一個月 4 支怎麼分配，每支該寫什麼。<br>6 頁 · 25 分鐘 · 5 產業範例貫穿</p>
+</section>
+
+<!-- ============ 04 · 1.1 腳本三層架構地圖 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">04 / 13</span></div>
+  <h2 class="h">1.1　腳本三層架構地圖</h2>
+  <h3 class="sub">每一支爆款短影音，都是這三層在做事。寫腳本前先記住這張圖。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：三層各做什麼事</div>
+  <table>
+    <tr><th width="80">層</th><th>負責什麼</th><th>關鍵指標</th><th>失敗特徵</th></tr>
+    <tr><td><b>① Hook<br>（前 3 秒）</b></td><td>鉤住注意力、製造資訊缺口、不讓他滑走</td><td>前 3 秒留存率（目標 ≥ 70%）</td><td>「大家好我是…」「今天要分享…」</td></tr>
+    <tr><td><b>② 結構<br>（中段 70%）</b></td><td>用一條固定邏輯撐住完播率，讓內容可被吸收</td><td>完播率（目標 ≥ 40%）</td><td>想到哪講到哪、節奏散</td></tr>
+    <tr><td><b>③ CTA<br>（最後 3 秒）</b></td><td>把停留轉成行動：留言、私訊、追蹤、訂單</td><td>留言率（目標 ≥ 1%）</td><td>「點個讚追蹤一下」</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:8px"><b>核心心法：</b>觀眾的大腦只關心一件事 — 「下一秒值不值得繼續看」。Hook 騙他停下、結構騙他看完、CTA 騙他動手。</p></div>
+
+  <div class="section-block example"><div class="head">🔍 範例拆解：一支 30 秒保養品爆款（觀看 120 萬）</div>
+  <div class="transcript"><b>[Hook · 0–3s]</b> 「為什麼我做了 10 年保養，皮膚還是越來越差？」<br>
+  <b>[結構 · 3–25s · PAS]</b><br>
+  P 痛點：「我一天擦 7 罐保養品，毛孔反而更明顯。」<br>
+  A 攪動：「保養品堆越多，皮膚屏障破得越快。」<br>
+  S 解方：「後來我只留 3 罐 — 洗、保濕、防曬。三個月後，朋友問我做了什麼醫美。」<br>
+  <b>[CTA · 25–30s]</b>「想要那 3 罐清單，留言『3』我私訊你。」</div>
+  <p style="font-size:13px;color:var(--mute);margin-top:8px"><b>三層為什麼有效：</b>① Hook 是反直覺問句（直擊提問）／② 結構是 PAS（最直接的痛點解法）／③ CTA 用「3」這個單字降低留言門檻。</p></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · 三層快速診斷</div>
+  <div class="code"><span class="label">3-LAYER CHECK</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【5 種腳本結構公式】
+
+① PAS 問題解決（賣課推產品最強）
+公式：Hook → P 痛點 → A 攪動 → S 解方 → CTA
+- P：列觀眾每天的「動作流程」（不是感受）
+- A：差距 + 時間遞延（一個月後 / 三個月後 / 一年後）
+- S：結構化解方（N 步驟 / N 工具 / N 原則、每步 ≤ 15 字）
+
+② 教育個人故事（建立 IP）
+公式：Hook → 起 → 承轉 → 合 → 升華 + CTA
+- 起：3 個動作描述（不是感受）
+- 承轉：別人說的 1 句金句（最容易截圖）
+- 合：反向定義 + Universal Lesson（「如果你 X、那就 Y」）
+- 升華：價值觀 + 微互動 CTA（不硬推）
+
+③ 案例拆解（建立權威）
+公式：Hook → 案例背景 → 步驟 1-3 → 結果 → CTA
+- 背景：5 個具體數字（年齡/性別/起點數字/時間）
+- 步驟：每步 = 原本動作 → 改後動作 → 第 N 天進度
+- 結果：3 組數字並陳
+
+④ 清單型（衝觸及最易）
+公式：Hook（N 個 X、最後一個 N% 中）→ 項目 1-N → 結尾不總結
+- 項目數 5 個是黃金值
+- 每項 ≤ 12 秒
+- 第 35% 處放 Re-hook：「但接下來這兩個才是真的關鍵」
+- 結尾微互動「打 +N」
+
+⑤ 教程型（衝儲存最高）
+公式：Hook → 材料 → 步驟 → Re-hook → 成果 + CTA
+- 材料必須具體規格數量
+- 每步驟 = 動作 + 為什麼這樣做
+- 第 30% 處 Re-hook：「90% 的人在 X 做錯」
+- CTA 觸發詞 = 教程主題的單字
+
+【Re-hook 機制（5 種結構通用）】
+影片到 30-35% 處觀眾注意力會渙散、必須拋第二個懸念。
+位置：第 30% 處（教程型）或 35% 處（清單型）
+句型：
+- 「但這還不是最關鍵的⋯」
+- 「接下來這一步 99% 的人會做錯⋯」
+- 「結果你知道發生什麼事嗎⋯」
+
+【CTA 3 種類型】
+
+① 微互動（承諾度低）
+觸發詞：「按❤️」「打+1」「留 emoji」
+用途：建立熱度、養粉絲互動慣性
+適合：個人故事影片（不適合硬推產品）
+
+② 時間導向（承諾度中）
+觸發詞：「這週五截止」「前 30 名」「明早 9 點開放」
+用途：FOMO、損失趨避
+適合：有檔期的活動、有名額的課程
+
+③ 價值交換（承諾度高）
+觸發詞：「留言『3』我傳清單」「打『SOP』私訊你」
+用途：收名單、建漏斗
+適合：高轉化導流影片
+
+【CTA 鐵則】
+- 觸發詞 ≤ 3 字、優先單字 / 數字 / emoji
+- 「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%)、差 30 倍
+- 禁用「點 bio 連結」「私訊我」「想要的話」
+
+【價值交換 CTA 必配兩則自動回覆】
+第一則（兌現 + 打破慣性、120 字內）：
+1. 給承諾物 → [連結]
+2. 一句洞察讓他繼續看第二則
+範例：「攻略來了 → [連結]。但我想說一件事：光有攻略大部分人還是會卡住、原因在第二則。」
+
+第二則（脈絡 + 低門檻 CTA、150 字內）：
+1. 課程/服務名稱 + 合辦方
+2. 一個讓他相信規模的數字
+3. 低門檻行動（免費 + 具體時間 + 名額限制）
+
+【我要請你做的事】
+我會在下方「腳本」貼一段已寫好的短影音腳本。
+請你依「Hook → 結構 → CTA」三層、逐層檢查並打分（每層 1–10）。
+最後給總分 X/30 與三層各別重寫建議。
+
+【請按以下格式逐層分析】
+
+▼ 第一層 · Hook（前 3 秒）診斷
+- 這個 Hook 屬於上述 6 種類型的哪一種？（必須明確指出）
+- 有沒有「資訊缺口」？（觀眾必須看下去才能知道答案）
+- 四項戒律檢查：① 一致性 ② 價值直達 ③ 清晰度 ④ 好奇心（逐項打勾或標紅）
+- 違規檢查：是否出現「大家好」「今天要分享」「請看到最後」？
+- 分數：X / 10
+- 重寫建議：給 3 個改寫版本
+
+▼ 第二層 · 結構（中段 70%）診斷
+- 符合 5 種結構公式哪一種？（PAS / 教育個人故事 / 案例拆解 / 清單 / 教程）
+- 中段有沒有「Re-hook」？（位置應在第 30-35% 處）
+- 每 3 句有沒有出現一次具體標記？（數字 / 品牌 / 地點 / 年齡）
+- 行為描述 vs 感受描述比例？
+- 分數：X / 10
+- 重寫建議：指出哪一段該怎麼改
+
+▼ 第三層 · CTA（最後 3 秒）診斷
+- 屬於 CTA 3 種類型哪一種？（微互動 / 時間導向 / 價值交換）
+- 觸發詞是否單字 / 短到不需思考？
+- 違規檢查：「點讚追蹤」「點 bio」「想要的話」是否出現？
+- 分數：X / 10
+- 重寫建議：給 3 個改寫版本
+
+▼ 總分與綜合建議
+- 總分：X / 30
+- 最該優先改的 1 件事是什麼？
+- 改完之後預期觀看數可從 X 提升到 Y（給粗估區間）
+
+═══════════════════════════════════════════
+★★★ 以下是要被診斷的腳本（請填入）★★★
+═══════════════════════════════════════════
+
+【我的腳本】
+<i>{{請在這裡貼上你要診斷的完整腳本}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始診斷。</div></div>
+</section>
+
+<!-- ============ 05 · 1.2 Hook 六種類型 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">05 / 13</span></div>
+  <h2 class="h">1.2　Hook 六種類型｜爆款驗證版</h2>
+  <h3 class="sub">每種 Hook 都對應一個已被千萬觀看驗證過的英文爆款結構。中文範例 = 換皮複用，不是原創亂編。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：Hook 6 種類型 + 爆款驗證原型</div>
+  <table style="font-size:12.5px">
+    <tr><th width="100">類型</th><th>核心邏輯</th><th>爆款驗證原型（英文）</th><th>為什麼會爆</th></tr>
+    <tr><td><b>① 秘密揭露</b></td><td>製造「我知道你不知道」的資訊落差</td><td>"Apple just secretly released 4 free AI tools that will change everything."（Mark Tilbury · 多支 3M+）</td><td>大腦對「秘密 / 偷偷 / 內幕」的反應是杏仁核級的注意力</td></tr>
+    <tr><td><b>② 對比框架</b></td><td>觀眾急著確認自己屬於哪一邊</td><td>"The difference between $3K/mo and $30K/mo creators isn't editing skill."（多位 IG 創作者通用爆款）</td><td>身份對標 — 觀眾本能想知道「我是哪一邊」</td></tr>
+    <tr><td><b>③ 直擊提問</b></td><td>大腦本能會去找答案、停不下來</td><td>"Can you produce 30 high-quality short videos in 24 hours with just a phone?"（Hormozi 系列）</td><td>未閉合的問題 = 蔡格尼克效應，必須看完才能放下</td></tr>
+    <tr><td><b>④ 反直覺</b></td><td>觀眾被冒犯認知 → 想看你憑什麼</td><td>"Posting daily on social media is the dumbest thing you can do right now."（多位短影音導師通用）</td><td>違背常識 → 觀眾留下來「等你解釋」</td></tr>
+    <tr><td><b>⑤ 個人經驗</b></td><td>放下專家姿態、用真實建立信任</td><td>"At 26, I shut down my 6th gym and lost everything."（Hormozi H1 · 0.71M 觀看 · 7,215 留言）</td><td>具體年齡 + 具體損失 = 真實感最強</td></tr>
+    <tr><td><b>⑥ 痛點問題</b></td><td>「他在偷看我的生活」的代入感</td><td>"If you're losing sleep over your traffic right now, stop scrolling."（Hormozi 通用結構）</td><td>第二人稱 + 行為描述 = 觀眾覺得「在說我」</td></tr>
+  </table></div>
+
+  <div class="section-block example"><div class="head">🔍 四項戒律：每個 Hook 出去前必過這 4 關</div>
+  <table style="font-size:12.5px">
+    <tr><th width="100">戒律</th><th>檢查點</th><th>失敗例</th></tr>
+    <tr><td><b>① 一致性</b></td><td>畫面、聲音、文字傳達同一個訊息（不可畫面是貓、口播說 AI）</td><td>「3 秒前我還在哭」+ 笑著的 thumbnail</td></tr>
+    <tr><td><b>② 價值直達</b></td><td>第一秒就切入重點、零廢話零延遲</td><td>「大家好今天要分享…」「最近發生了一件事…」</td></tr>
+    <tr><td><b>③ 清晰度</b></td><td>觀眾只聽第一句也能瞬間明白影片在講什麼</td><td>「這個東西真的太誇張了」（什麼東西？）</td></tr>
+    <tr><td><b>④ 好奇心</b></td><td>植入「不看下去會難受」的懸念</td><td>「我教你 Halo Effect」（直述 = 答案給完了）</td></tr>
+  </table></div>
+
+  <div class="section-block example"><div class="head">🔍 5 產業 × 6 種 Hook（30 個換皮範例 + 為什麼會爆）</div>
+  <table style="font-size:12px">
+    <tr><th width="60">產業</th><th width="80">類型</th><th>中文 Hook</th><th>為什麼會停下來</th></tr>
+    <tr><td rowspan="6"><b>保養</b></td><td>①</td><td>「我訪過 3 個皮膚科醫師，他們都不買的 1 種保養品。」</td><td>權威 + 否定 + 數字</td></tr>
+    <tr><td>②</td><td>「皮膚越來越好的人 vs 越擦越爛的人，差別不在錢。」</td><td>觀眾自我對標</td></tr>
+    <tr><td>③</td><td>「為什麼你的精華液擦了一年，毛孔還是越來越大？」</td><td>未閉合問題 + 具體時間</td></tr>
+    <tr><td>④</td><td>「保養品堆越多，皮膚屏障破得越快。」</td><td>違背「多 = 好」常識</td></tr>
+    <tr><td>⑤</td><td>「23 歲我皮膚最爛那年，一個月花 1 萬保養。然後我發現…」</td><td>具體年齡 + 數字 + 留懸念</td></tr>
+    <tr><td>⑥</td><td>「凌晨兩點還在敷面膜的你 — 你不是在保養，你在補破洞。」</td><td>行為描述 + 重新框架</td></tr>
+    <tr><td rowspan="6"><b>課程</b></td><td>①</td><td>「我服務過 15 個 NBA 球星品牌，沒人告訴你的 1 件事。」</td><td>權威背書 + 否定</td></tr>
+    <tr><td>②</td><td>「月入 3 萬接案者 vs 月入 30 萬，差別不是技術。」</td><td>身份對標 + 反直覺</td></tr>
+    <tr><td>③</td><td>「你已經買第 4 堂課了，為什麼還接不到第 1 個客戶？」</td><td>痛點 + 自我指向</td></tr>
+    <tr><td>④</td><td>「停止每天發 IG。這是 2026 新手創作者最該做的事。」</td><td>違背「日更 = 對」</td></tr>
+    <tr><td>⑤</td><td>「20 歲那年我接 30 個案、淨利破百萬。然後我做錯了一件事。」</td><td>具體數字 + 反差留懸念</td></tr>
+    <tr><td>⑥</td><td>「你每天手動回 50 則 IG 訊息，停下來流量就歸零。」</td><td>行為描述 + 因果痛點</td></tr>
+    <tr><td rowspan="6"><b>餐廳</b></td><td>①</td><td>「我們招牌牛肉麵成本只要 47 塊。但這不是我們敢賣 280 的原因。」</td><td>具體數字 + 留懸念</td></tr>
+    <tr><td>②</td><td>「同一條街、同一個價位、一家排隊一家空 — 差別不在食物。」</td><td>場景對標</td></tr>
+    <tr><td>③</td><td>「你知道為什麼鼎泰豐小籠包永遠是 18 摺嗎？」</td><td>具體品牌 + 反直覺問題</td></tr>
+    <tr><td>④</td><td>「便宜的食材做出來的菜，反而比高級食材更難。」</td><td>違背「貴 = 好」</td></tr>
+    <tr><td>⑤</td><td>「開店第 2 年我差點收掉那晚 — 剩 3 桌客人、月虧 8 萬。」</td><td>具體時間 + 數字 + 低點</td></tr>
+    <tr><td>⑥</td><td>「你打開外送 App、滑了 20 分鐘還是不知道要吃什麼。」</td><td>行為描述 + 共鳴</td></tr>
+    <tr><td rowspan="6"><b>健身</b></td><td>①</td><td>「健身教練自己根本不練的 3 個動作。」</td><td>內幕 + 否定 + 數字</td></tr>
+    <tr><td>②</td><td>「同樣練 6 個月、有人腹肌出來、有人胖 3 公斤 — 差在 1 件事。」</td><td>對比 + 數字 + 留懸念</td></tr>
+    <tr><td>③</td><td>「你練了 6 個月還沒看到腹肌？問題不在你練得不夠。」</td><td>痛點問題 + 反直覺</td></tr>
+    <tr><td>④</td><td>「有氧運動是讓你瘦不下來的最大原因。」</td><td>違背「有氧 = 瘦」</td></tr>
+    <tr><td>⑤</td><td>「26 歲我胖到 92 公斤、健康檢查紅字 7 項。半年我學會 3 件事。」</td><td>年齡 + 數字 + 雙低點</td></tr>
+    <tr><td>⑥</td><td>「你每次運動完都餓到爆吃，等於白練。」</td><td>行為描述 + 因果</td></tr>
+    <tr><td rowspan="6"><b>自媒體</b></td><td>①</td><td>「沒人告訴你的 IG 演算法 1 個底層邏輯。」</td><td>否定 + 內幕</td></tr>
+    <tr><td>②</td><td>「破萬粉的人 vs 卡 500 粉的人，差別不在內容品質。」</td><td>身份對標 + 反直覺</td></tr>
+    <tr><td>③</td><td>「你拍了 30 支 Reels 還沒爆，問題是哪一支都沒做對？」</td><td>痛點 + 數字</td></tr>
+    <tr><td>④</td><td>「演算法沒有對你不公平 — 是你的內容讓它沒辦法挺你。」</td><td>違背「演算法不公」</td></tr>
+    <tr><td>⑤</td><td>「20 歲那年我同時接 30 個案、淨利破百萬。然後我做錯了一件事。」</td><td>年齡 + 數字 + 留懸念</td></tr>
+    <tr><td>⑥</td><td>「你每天滑同行的 IG 滑到焦慮、然後 1 支都沒拍。」</td><td>行為描述 + 共鳴</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:8px"><b>規則：</b>每個 Hook ≤ 20 字、3 秒內唸得完、必過四項戒律。出現「大家好 / 今天要分享 / 看到最後」直接重寫。</p></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · Hook 量產器（6 種 × 5 個 = 30 句 + 四項戒律檢查）</div>
+  <div class="code"><span class="label">HOOK 6-IN-1</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【我要請你做的事】
+依我下方提供的「產業 / 主題 / 目標客戶」、按 6 種 Hook 類型各產 5 句 Hook = 共 30 句。
+每句後面標註戒律檢查結果與預估前 3 秒留存率。
+最後從 30 句挑 Top 5、說明為什麼這 5 句最強。
+
+【請依此格式產出】
+
+▼ 第一類 · 秘密揭露型（5 句）
+1. [Hook 內容] → 戒律 ①✓②✓③✓④✓ / 預估留存率 78%
+2. [Hook 內容] → ...
+3. ...
+4. ...
+5. ...
+
+▼ 第二類 · 對比框架型（5 句）
+6-10. （同上格式）
+
+▼ 第三類 · 直擊提問型（5 句）
+11-15. （同上格式）
+
+▼ 第四類 · 反直覺型（5 句）
+16-20. （同上格式）
+
+▼ 第五類 · 個人經驗型（5 句）
+21-25. （同上格式）
+
+▼ 第六類 · 痛點問題型（5 句）
+26-30. （同上格式）
+
+▼ Top 5 推薦（從 30 句挑、附選擇原因）
+Top 1：第 X 句、原因 ...
+Top 2：第 X 句、原因 ...
+Top 3：第 X 句、原因 ...
+Top 4：第 X 句、原因 ...
+Top 5：第 X 句、原因 ...
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的產業】
+<i>{{請在這裡填寫你的產業}}</i>
+
+【我這支影片的主題】
+<i>{{請在這裡填寫影片主題、一句話講完}}</i>
+
+【我的目標客戶】
+<i>{{請在這裡填寫年齡 + 性別 + 一句話痛點}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始產出 30 句 Hook。</div></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · Hook 量產器（6 種 × 5 個 = 30 句）</div>
+  <div class="code"><span class="label">HOOK 6-IN-1</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【我要請你做的事】
+依我下方提供的「產業 / 主題 / 目標客戶」、按 6 種 Hook 類型各產 5 句 Hook = 共 30 句。
+每句後面標註戒律檢查結果與預估前 3 秒留存率。
+最後從 30 句挑 Top 5、說明為什麼這 5 句最強。
+
+【請依此格式產出】
+
+▼ 第一類 · 秘密揭露型（5 句）
+1. [Hook 內容] → 戒律 ①✓②✓③✓④✓ / 預估留存率 78%
+2. [Hook 內容] → ...
+3. ...
+4. ...
+5. ...
+
+▼ 第二類 · 對比框架型（5 句）
+6-10. （同上格式）
+
+▼ 第三類 · 直擊提問型（5 句）
+11-15. （同上格式）
+
+▼ 第四類 · 反直覺型（5 句）
+16-20. （同上格式）
+
+▼ 第五類 · 個人經驗型（5 句）
+21-25. （同上格式）
+
+▼ 第六類 · 痛點問題型（5 句）
+26-30. （同上格式）
+
+▼ Top 5 推薦（從 30 句挑、附選擇原因）
+Top 1：第 X 句、原因 ...
+Top 2：第 X 句、原因 ...
+Top 3：第 X 句、原因 ...
+Top 4：第 X 句、原因 ...
+Top 5：第 X 句、原因 ...
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的產業】
+<i>{{請在這裡填寫你的產業}}</i>
+
+【我這支影片的主題】
+<i>{{請在這裡填寫影片主題、一句話講完}}</i>
+
+【我的目標客戶】
+<i>{{請在這裡填寫年齡 + 性別 + 一句話痛點}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始產出 30 句 Hook。</div></div>
+</section>
+
+<!-- ============ 06 · 1.3 CTA 三種 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">06 / 13</span></div>
+  <h2 class="h">1.3　CTA 三種類型 + 兩則自動回覆</h2>
+  <h3 class="sub">同樣的影片，CTA 寫法可以讓留言率從 0.1% 變 3%（30 倍差距）。先教 CTA，等等 5 個結構就能直接配上對應 CTA。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：CTA 3 種類型</div>
+  <table>
+    <tr><th width="120">類型</th><th>承諾度</th><th>適合用在</th><th>觸發詞範例</th></tr>
+    <tr><td><b>① 微互動</b></td><td>低</td><td>建立熱度、養粉絲互動慣性</td><td>「留言『+1』」「同意按愛心」「打『有』」</td></tr>
+    <tr><td><b>② 時間導向</b></td><td>中</td><td>有檔期 / 名額限制 / FOMO 觸發</td><td>「這週五截止」「前 30 名」「明早 9 點開放」</td></tr>
+    <tr><td><b>③ 價值交換</b></td><td>高</td><td>導 DM / 換名單 / 收集名單</td><td>「留言『SOP』我傳你」「打『3』私訊你 3 罐清單」</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:8px"><b>規則：</b>觸發詞越短、越像「一個動作」（單字、數字、emoji）→ 留言率越高。「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%) 差 30 倍。</p></div>
+
+  <div class="section-block example"><div class="head">🔍 範例：5 產業 × CTA 三種</div>
+  <table style="font-size:12.5px">
+    <tr><th>產業</th><th>① 微互動</th><th>② 時間導向</th><th>③ 價值交換</th></tr>
+    <tr><td>保養</td><td>「同意保養越少越好按❤️」</td><td>「這週五前留言才送精華液小樣」</td><td>「留言『3』傳 3 罐清單」</td></tr>
+    <tr><td>課程</td><td>「中過幾項打『+1』」</td><td>「課程倒數 48 小時、最後 12 個名額」</td><td>「留言『路線』傳完整 90 天表」</td></tr>
+    <tr><td>餐廳</td><td>「想吃留個🤤」</td><td>「本週五現場前 20 桌送一份」</td><td>「私訊『訂位』直接幫你卡位」</td></tr>
+    <tr><td>健身</td><td>「卡哪一關打『1』」</td><td>「報名到下週日、20 人滿團」</td><td>「留言『菜單』傳 30 天瘦身菜單」</td></tr>
+    <tr><td>自媒體</td><td>「同意請按❤️」</td><td>「下週三晚上 8 點直播教完整流程」</td><td>「私訊『流程』傳 7 步驟 SOP」</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:10px"><b>價值交換 CTA 必配「兩則自動回覆」：</b></p>
+  <div class="transcript" style="font-size:12.5px"><b>第一則（兌現承諾 + 打破慣性，120 字內）：</b><br>
+  「攻略來了 → [連結]。<br>
+  但我想說一件事：光有攻略，大部分人還是會卡住。原因在第二則。」<br><br>
+  <b>第二則（脈絡 + 低門檻 CTA，150 字內）：</b><br>
+  「這是 945AI × ViralArc 的「30 天找到第一個客戶」訓練營。<br>
+  945AI 三個月帶超過 3,500 個學員，這不是預估值，是實際在跑的數字。<br>
+  下週三晚上 8 點線上分享會，免費、限額 50 人。<br>
+  想卡位回覆『一』就好。」</div></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · CTA 三選一 + 自動回覆</div>
+  <div class="code"><span class="label">CTA + AUTO REPLY</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【CTA 3 種類型】
+
+① 微互動（承諾度低）
+觸發詞：「按❤️」「打+1」「留 emoji」
+用途：建立熱度、養粉絲互動慣性
+適合：個人故事影片（不適合硬推產品）
+
+② 時間導向（承諾度中）
+觸發詞：「這週五截止」「前 30 名」「明早 9 點開放」
+用途：FOMO、損失趨避
+適合：有檔期的活動、有名額的課程
+
+③ 價值交換（承諾度高）
+觸發詞：「留言『3』我傳清單」「打『SOP』私訊你」
+用途：收名單、建漏斗
+適合：高轉化導流影片
+
+【CTA 鐵則】
+- 觸發詞 ≤ 3 字、優先單字 / 數字 / emoji
+- 「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%)、差 30 倍
+- 禁用「點 bio 連結」「私訊我」「想要的話」
+
+【價值交換 CTA 必配兩則自動回覆】
+第一則（兌現 + 打破慣性、120 字內）：
+1. 給承諾物 → [連結]
+2. 一句洞察讓他繼續看第二則
+範例：「攻略來了 → [連結]。但我想說一件事：光有攻略大部分人還是會卡住、原因在第二則。」
+
+第二則（脈絡 + 低門檻 CTA、150 字內）：
+1. 課程/服務名稱 + 合辦方
+2. 一個讓他相信規模的數字
+3. 低門檻行動（免費 + 具體時間 + 名額限制）
+
+【我要請你做的事】
+依我下方提供的「影片內容 / 目標結果 / Lead Magnet / 品牌名稱 / 規模證明」、產出 3 種 CTA 版本。
+版本 C（價值交換）必含完整兩則自動回覆腳本。
+
+【請依此格式產出】
+
+▼ 版本 A · 微互動 CTA
+- CTA 句：[10 字內、含 emoji 或單字觸發]
+- 預期效果：互動率高、養粉絲忠誠度
+- 適合場合：個人故事影片、品牌建立期
+
+▼ 版本 B · 時間導向 CTA
+- CTA 句：[含明確時間 + 名額限制]
+- 預期效果：FOMO 觸發、短期衝報名
+- 適合場合：有檔期的活動 / 課程預售
+
+▼ 版本 C · 價值交換 CTA + 兩則自動回覆
+
+CTA 句：[單字/數字觸發 + Lead Magnet]
+
+【自動回覆第一則】（120 字內，兌現承諾 + 打破慣性）
+[內容]
+
+【自動回覆第二則】（150 字內，脈絡 + 低門檻 CTA）
+[內容]
+
+▼ 三版本 A/B 測建議
+- 哪一版適合放在月排程哪一週？
+- 預估留言率：版本 A: X%、B: X%、C: X%
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的影片內容（Hook + 結構主體）】
+<i>{{請在這裡貼上 Hook 加結構主體、不含原本 CTA}}</i>
+
+【我想達到的目標結果】（三選一）
+<i>{{請填：留言互動 / 衝直播報名 / 收名單}}</i>
+
+【我的 Lead Magnet（免費價值物）】
+<i>{{請填、必須是結構化的東西、避免「免費 PDF」這種抽象描述}}</i>
+
+【我的品牌或服務名稱】
+<i>{{請填、會出現在第二則自動回覆裡}}</i>
+
+【規模證明數字】
+<i>{{請填一個讓對方相信你規模的真實數字、可以是學員數、留言數、流量等}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始產出 3 種 CTA 版本。</div></div>
+</section>
+
+<!-- ============ 07 · 1.4 結構 ① PAS 深度 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">07 / 13</span></div>
+  <h2 class="h">1.4　結構 ① PAS 問題解決｜深度拆解</h2>
+  <h3 class="sub">最直接的銷售型結構。賣課、推產品、痛點行銷一律用這個。完播率 50%+ 不困難。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：PAS 五段式 + 每段做什麼</div>
+  <table style="font-size:12.5px">
+    <tr><th width="80">段</th><th>秒數</th><th>這段在做什麼</th><th>禁忌</th></tr>
+    <tr><td><b>① Hook</b></td><td>0–3s</td><td>用 Hook 6 種選 1 製造資訊缺口（首選 ⑥ 痛點問題 或 ③ 直擊提問）</td><td>不要直接報課程名</td></tr>
+    <tr><td><b>② P 痛點</b></td><td>3–15s</td><td>具體描述觀眾「正在做的錯誤行為」— 不描述感受、描述動作</td><td>「你很累」← 弱<br>「你每天回 50 則 DM」← 強</td></tr>
+    <tr><td><b>③ A 攪動</b></td><td>15–30s</td><td>放大「不解決會怎樣」— 用時間遞延（一個月後 / 一年後）+ 競爭對手對比</td><td>不要恐嚇、要描述「差距正在拉大」</td></tr>
+    <tr><td><b>④ S 解方</b></td><td>30–50s</td><td>給「結構化解方」（N 個步驟、N 個工具、N 條原則）— 不是抽象建議</td><td>「要努力 / 要堅持」← 完全沒用</td></tr>
+    <tr><td><b>⑤ CTA</b></td><td>50–60s</td><td>價值交換 CTA + 單字觸發詞</td><td>不要「想要的話留言告訴我」</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:8px"><b>為什麼 PAS 會爆：</b>① P 段讓觀眾「對號入座」確認在說自己 → 不滑走 ② A 段製造未來焦慮 → 大腦尋找出口 ③ S 段在出口處放你的方法 → 順勢留言。</p></div>
+
+  <div class="section-block example"><div class="head">🔍 完整範例：保養品產業 60 秒 PAS 腳本逐段拆解</div>
+  <div class="transcript" style="font-size:13px">
+  <b>[Hook · 0–3s]</b>「你買的精華液，70% 在浪費。」<br>
+  <b>[P 痛點 · 3–15s]</b>「你早上睡醒、化妝水拍兩下、抹精華、再壓乳液、出門擦防曬。<br>看起來很完整。但你的皮膚一年比一年差。」<br>
+  <b>[A 攪動 · 15–30s]</b>「保養品最大的浪費不是價格 — 是順序。<br>順序錯了，等於把錢倒進水槽。<br>而且你越認真擦、屏障破得越快。三個月後你會發現毛孔變更大，但你以為是年紀的問題。」<br>
+  <b>[S 解方 · 30–50s]</b>「正確順序只有 4 步：<br>① 水質：化妝水或精華水（不是化妝水拍臉）<br>② 精華：1 罐就好、認 1 個有效成分<br>③ 油質：乳液或乳霜，二選一<br>④ 防曬：早上必擦、不能省<br>記住這 4 步、你會省下 50% 保養費。」<br>
+  <b>[CTA · 50–60s]</b>「想要我的『3 罐就夠清單』，留言『3』我私訊你。」
+  </div>
+  <table style="font-size:12px;margin-top:8px">
+    <tr><th width="80">段</th><th>這段在做的事</th><th>為什麼這樣寫</th></tr>
+    <tr><td>Hook</td><td>具體數字 70% + 反直覺主張</td><td>「70% 浪費」立刻製造「我是不是其中之一」的焦慮</td></tr>
+    <tr><td>P 痛點</td><td>列出觀眾每天的「動作流程」</td><td>行為描述（不是感受）→ 觀眾立刻對號入座</td></tr>
+    <tr><td>A 攪動</td><td>「順序錯 = 倒進水槽」+ 三個月後預測</td><td>具體時間（三個月）+ 反直覺（越認真越差）= 真實感</td></tr>
+    <tr><td>S 解方</td><td>4 步驟結構化 + 每步驟 ≤ 15 字</td><td>結構化 = 「我能照做」感；省 50% = 具體誘因</td></tr>
+    <tr><td>CTA</td><td>「3」單字觸發詞 + Lead Magnet（清單）</td><td>單字最低門檻 + 清單 = 結構化承諾</td></tr>
+  </table></div>
+
+  <div class="section-block example"><div class="head">🔍 5 產業 × PAS 骨架對照</div>
+  <table style="font-size:12px">
+    <tr><th width="60">產業</th><th>P（痛點：行為描述）</th><th>A（攪動：差距）</th><th>S（解方：N 步驟）</th></tr>
+    <tr><td><b>保養</b></td><td>每天擦 7 罐保養品、毛孔越來越明顯</td><td>越擦越破、3 個月後追不回</td><td>4 步驟順序：水 / 精華 / 油 / 防曬</td></tr>
+    <tr><td><b>課程</b></td><td>買第 4 堂課、還沒接到第 1 個客戶</td><td>同期同學已經月入 5 萬、差距每月拉大</td><td>3 步驟：定位 → Hook → CTA</td></tr>
+    <tr><td><b>餐廳</b></td><td>滑外送 App 20 分鐘、還是不知道吃什麼</td><td>同事午餐都已經吃完回來、你還在挑</td><td>3 招：固定週一菜單 / 訂位卡位 / 套餐預約</td></tr>
+    <tr><td><b>健身</b></td><td>練 6 個月、體重沒掉、腹肌沒出來</td><td>同期開練的人衣服都換 2 號 / 你還穿同件</td><td>3 步驟：先測體脂 / 改飲食 / 再上重訓</td></tr>
+    <tr><td><b>自媒體</b></td><td>每天發 1 支 Reels、3 個月還卡 500 粉</td><td>同領域帳號這 3 個月衝到 1 萬 / 差距每天拉大</td><td>3 步驟：定位句 / 月排程 / 自動回覆</td></tr>
+  </table></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · 套你的主題寫 PAS 完整腳本</div>
+  <div class="code"><span class="label">PAS DEEP</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【5 種腳本結構公式】
+
+① PAS 問題解決（賣課推產品最強）
+公式：Hook → P 痛點 → A 攪動 → S 解方 → CTA
+- P：列觀眾每天的「動作流程」（不是感受）
+- A：差距 + 時間遞延（一個月後 / 三個月後 / 一年後）
+- S：結構化解方（N 步驟 / N 工具 / N 原則、每步 ≤ 15 字）
+
+② 教育個人故事（建立 IP）
+公式：Hook → 起 → 承轉 → 合 → 升華 + CTA
+- 起：3 個動作描述（不是感受）
+- 承轉：別人說的 1 句金句（最容易截圖）
+- 合：反向定義 + Universal Lesson（「如果你 X、那就 Y」）
+- 升華：價值觀 + 微互動 CTA（不硬推）
+
+③ 案例拆解（建立權威）
+公式：Hook → 案例背景 → 步驟 1-3 → 結果 → CTA
+- 背景：5 個具體數字（年齡/性別/起點數字/時間）
+- 步驟：每步 = 原本動作 → 改後動作 → 第 N 天進度
+- 結果：3 組數字並陳
+
+④ 清單型（衝觸及最易）
+公式：Hook（N 個 X、最後一個 N% 中）→ 項目 1-N → 結尾不總結
+- 項目數 5 個是黃金值
+- 每項 ≤ 12 秒
+- 第 35% 處放 Re-hook：「但接下來這兩個才是真的關鍵」
+- 結尾微互動「打 +N」
+
+⑤ 教程型（衝儲存最高）
+公式：Hook → 材料 → 步驟 → Re-hook → 成果 + CTA
+- 材料必須具體規格數量
+- 每步驟 = 動作 + 為什麼這樣做
+- 第 30% 處 Re-hook：「90% 的人在 X 做錯」
+- CTA 觸發詞 = 教程主題的單字
+
+【Re-hook 機制（5 種結構通用）】
+影片到 30-35% 處觀眾注意力會渙散、必須拋第二個懸念。
+位置：第 30% 處（教程型）或 35% 處（清單型）
+句型：
+- 「但這還不是最關鍵的⋯」
+- 「接下來這一步 99% 的人會做錯⋯」
+- 「結果你知道發生什麼事嗎⋯」
+
+【CTA 3 種類型】
+
+① 微互動（承諾度低）
+觸發詞：「按❤️」「打+1」「留 emoji」
+用途：建立熱度、養粉絲互動慣性
+適合：個人故事影片（不適合硬推產品）
+
+② 時間導向（承諾度中）
+觸發詞：「這週五截止」「前 30 名」「明早 9 點開放」
+用途：FOMO、損失趨避
+適合：有檔期的活動、有名額的課程
+
+③ 價值交換（承諾度高）
+觸發詞：「留言『3』我傳清單」「打『SOP』私訊你」
+用途：收名單、建漏斗
+適合：高轉化導流影片
+
+【CTA 鐵則】
+- 觸發詞 ≤ 3 字、優先單字 / 數字 / emoji
+- 「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%)、差 30 倍
+- 禁用「點 bio 連結」「私訊我」「想要的話」
+
+【價值交換 CTA 必配兩則自動回覆】
+第一則（兌現 + 打破慣性、120 字內）：
+1. 給承諾物 → [連結]
+2. 一句洞察讓他繼續看第二則
+範例：「攻略來了 → [連結]。但我想說一件事：光有攻略大部分人還是會卡住、原因在第二則。」
+
+第二則（脈絡 + 低門檻 CTA、150 字內）：
+1. 課程/服務名稱 + 合辦方
+2. 一個讓他相信規模的數字
+3. 低門檻行動（免費 + 具體時間 + 名額限制）
+
+【我要請你做的事】
+依我下方提供的條件、用 PAS 五段式寫一支完整 60 秒短影音腳本。
+產出包含：完整逐字腳本 + 逐段拆解表 + 同主題的失敗版對照。
+
+【PAS 五段式時間分配（嚴格遵守）】
+① Hook（0-3 秒）：用 Hook 6 種中「⑥ 痛點問題」或「③ 直擊提問」、必含具體數字
+② P 痛點（3-15 秒）：列 2-3 個觀眾的「動作流程」、行為描述
+③ A 攪動（15-30 秒）：差距 + 時間遞延（1 個月後 / 3 個月後 / 1 年後）
+④ S 解方（30-50 秒）：結構化解方、每步 ≤ 15 字
+⑤ CTA（50-60 秒）：價值交換 + 單字觸發詞 + Lead Magnet
+
+【中段 Re-hook】
+第 30 秒處（攪動到解方之間）必含一句 Re-hook：「但這還不是最關鍵的⋯」
+
+【請依此格式產出】
+
+▼ 完整 60 秒腳本
+
+[Hook · 0-3s]
+"..."
+
+[P 痛點 · 3-15s]
+"..."
+
+[A 攪動 · 15-30s]
+"..."
+
+[Re-hook · 30s]
+"..."
+
+[S 解方 · 30-50s]
+"..."
+
+[CTA · 50-60s]
+"..."
+
+▼ 逐段拆解表
+
+| 段落 | 字數 | 在做什麼 | 為什麼這樣寫 |
+|---|---|---|---|
+| Hook | X 字 | ... | ... |
+| P 痛點 | X 字 | ... | ... |
+| ...
+
+▼ 失敗版對照（3 個常見錯誤寫法）
+- 錯誤 1：[什麼樣的失敗] → 為什麼會死掉
+- 錯誤 2：...
+- 錯誤 3：...
+
+▼ 拍攝提示
+- 開頭情緒：什麼語氣
+- B-roll 建議：何處插畫面
+- 字幕重點：哪幾句要打字幕
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的產業】
+<i>{{請在這裡填寫產業}}</i>
+
+【我的主推產品 / 服務】
+<i>{{請在這裡填寫、含客單價更好}}</i>
+
+【目標客戶最常做的「錯誤行為」3 個】
+<i>{{請列 3 個具體動作、不是感受。範例：每天擦 5 罐保養品、化妝水用拍打、不擦防曬}}</i>
+
+【我的解方（結構化）】
+<i>{{請寫 N 步驟 / N 工具 / N 原則。範例：4 步驟順序：水 → 精華 → 油 → 防曬}}</i>
+
+【我的 Lead Magnet】
+<i>{{請填、要結構化。範例：3 罐就夠清單 / 30 天瘦身菜單 / 7 步驟 SOP}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始產出 60 秒 PAS 腳本。</div></div>
+</section>
+
+<!-- ============ 08 · 1.5 結構 ② 教育個人故事 深度 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">08 / 13</span></div>
+  <h2 class="h">1.5　結構 ② 教育個人故事｜深度拆解</h2>
+  <h3 class="sub">建立 IP、傳遞價值觀、養信任。一個月 4 支裡那 1 支「個人故事」就用這個。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：起 → 承 → 轉 → 合 → 升華</div>
+  <table style="font-size:12.5px">
+    <tr><th width="80">段</th><th>秒數</th><th>這段在做什麼</th><th>關鍵動作</th></tr>
+    <tr><td><b>① Hook</b></td><td>0–5s</td><td>場景錨點：具體年份 + 地點 + 數字低點</td><td>「23 歲那年我在新北市家樂福當倉管，月薪 28K」</td></tr>
+    <tr><td><b>② 起</b></td><td>5–20s</td><td>建立你當時的處境、自我對話</td><td>「我以為我會永遠這樣」這種句型</td></tr>
+    <tr><td><b>③ 承轉</b></td><td>20–40s</td><td>最痛苦的轉折點 — 一個具體事件、一句話</td><td>用別人說的話當引爆點（金句最容易截圖）</td></tr>
+    <tr><td><b>④ 合</b></td><td>40–55s</td><td>頓悟 + Universal Lesson（「如果你 X，那就 Y」）</td><td>從個人故事跳到「對所有人都適用」</td></tr>
+    <tr><td><b>⑤ 升華 + CTA</b></td><td>55–60s</td><td>價值觀定錨 + 微互動 CTA（不要硬推產品）</td><td>個人故事不適合價值交換 CTA</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:8px"><b>為什麼教育個人故事會爆：</b>① 具體場景錨點（時間+地點+數字）= 真實感最高 ② 中段金句設計 = 被截圖到 IG 限動 ③ 升華從個人 → 普世 = 觀眾覺得「這是在說我」。</p></div>
+
+  <div class="section-block example"><div class="head">🔍 完整範例：自媒體產業 60 秒個人故事腳本逐段拆解</div>
+  <div class="transcript" style="font-size:13px">
+  <b>[Hook · 0–5s]</b>「20 歲那年我同時接 30 個案、淨利破百萬。然後我做錯了一件事。」<br>
+  <b>[起 · 5–20s]</b>「那時候我以為錢能解決一切。<br>每天接案到凌晨 4 點、咖啡灌到胃痛、客戶 LINE 訊息上千則沒回。<br>我以為這就是『努力的樣子』。」<br>
+  <b>[承轉 · 20–40s]</b>「直到第 28 個客戶結案那天，他跟我說：<br>『你交件不錯，但我不知道你是誰。』<br>那句話像一巴掌。我當下沒辦法回。<br>我才發現：<b>我做的是接案，不是品牌。</b>」<br>
+  <b>[合 · 40–55s]</b>「個人品牌不是炫耀、不是日更打卡。<br>是讓客戶在記得你之前就先信任你。<br>如果你也每天忙到沒空『讓人記得你』 — 你不是在創業，你在用更高級的方式打工。」<br>
+  <b>[升華 + CTA · 55–60s]</b>「同意的話按❤️。我這禮拜會發 3 支教你怎麼做。」
+  </div>
+  <table style="font-size:12px;margin-top:8px">
+    <tr><th width="80">段</th><th>這段在做的事</th><th>為什麼這樣寫</th></tr>
+    <tr><td>Hook</td><td>具體年齡（20）+ 數字（30 個案 / 百萬）+ 反差留懸念（做錯了一件事）</td><td>3 個具體標記 + 未閉合的「做錯了什麼」</td></tr>
+    <tr><td>起</td><td>3 個動作描述（接案到 4 點 / 咖啡灌到胃痛 / 訊息上千則）</td><td>行為描述讓觀眾「看見」你的狀態 — 不是抽象「很累」</td></tr>
+    <tr><td>承轉</td><td>具體場景（第 28 個客戶）+ 別人的 1 句金句</td><td>金句是「你交件不錯，但我不知道你是誰」← 可被截圖、可被轉發</td></tr>
+    <tr><td>合</td><td>反向定義（「不是 X、是 Y」）+ Universal Lesson（「如果你 X」）</td><td>從個人故事跳到普世 — 觀眾覺得在說自己</td></tr>
+    <tr><td>CTA</td><td>微互動「按❤️」 + 預告（「這禮拜 3 支」）</td><td>個人故事不適合硬推產品；微互動 + 預告 = 養追看</td></tr>
+  </table></div>
+
+  <div class="section-block example"><div class="head">🔍 5 產業 × 個人故事骨架對照</div>
+  <table style="font-size:12px">
+    <tr><th width="60">產業</th><th>場景錨點（時間+數字）</th><th>承轉金句（別人說 / 自己頓悟）</th><th>升華（從個人到普世）</th></tr>
+    <tr><td><b>保養</b></td><td>「23 歲皮膚最爛那年、一個月花 1 萬」</td><td>皮膚科醫師：「你不是皮膚差，是你太認真。」</td><td>保養不是堆東西、是學會停下來</td></tr>
+    <tr><td><b>課程</b></td><td>「我服務第一個 NBA 球星品牌時 22 歲」</td><td>對方說：「我不在乎你會什麼，我在乎你懂不懂我。」</td><td>專業不是炫技、是先聽懂對方</td></tr>
+    <tr><td><b>餐廳</b></td><td>「開店第 2 年差點收掉那晚、剩 3 桌、虧 8 萬」</td><td>常客阿姨：「你的菜變了、你的眼神也變了。」</td><td>做餐飲不是賣食物、是讓人想再來</td></tr>
+    <tr><td><b>健身</b></td><td>「26 歲胖到 92 公斤、紅字 7 項」</td><td>醫生：「你不是減肥、你是在救命。」</td><td>運動不是為了瘦、是為了活更久</td></tr>
+    <tr><td><b>自媒體</b></td><td>「20 歲接 30 個案、淨利百萬」</td><td>客戶：「你交件不錯，但我不知道你是誰。」</td><td>創業不是接案、是讓人記得你</td></tr>
+  </table></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · 套你的真實故事寫個人故事腳本</div>
+  <div class="code"><span class="label">STORY DEEP</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【5 種腳本結構公式】
+
+① PAS 問題解決（賣課推產品最強）
+公式：Hook → P 痛點 → A 攪動 → S 解方 → CTA
+- P：列觀眾每天的「動作流程」（不是感受）
+- A：差距 + 時間遞延（一個月後 / 三個月後 / 一年後）
+- S：結構化解方（N 步驟 / N 工具 / N 原則、每步 ≤ 15 字）
+
+② 教育個人故事（建立 IP）
+公式：Hook → 起 → 承轉 → 合 → 升華 + CTA
+- 起：3 個動作描述（不是感受）
+- 承轉：別人說的 1 句金句（最容易截圖）
+- 合：反向定義 + Universal Lesson（「如果你 X、那就 Y」）
+- 升華：價值觀 + 微互動 CTA（不硬推）
+
+③ 案例拆解（建立權威）
+公式：Hook → 案例背景 → 步驟 1-3 → 結果 → CTA
+- 背景：5 個具體數字（年齡/性別/起點數字/時間）
+- 步驟：每步 = 原本動作 → 改後動作 → 第 N 天進度
+- 結果：3 組數字並陳
+
+④ 清單型（衝觸及最易）
+公式：Hook（N 個 X、最後一個 N% 中）→ 項目 1-N → 結尾不總結
+- 項目數 5 個是黃金值
+- 每項 ≤ 12 秒
+- 第 35% 處放 Re-hook：「但接下來這兩個才是真的關鍵」
+- 結尾微互動「打 +N」
+
+⑤ 教程型（衝儲存最高）
+公式：Hook → 材料 → 步驟 → Re-hook → 成果 + CTA
+- 材料必須具體規格數量
+- 每步驟 = 動作 + 為什麼這樣做
+- 第 30% 處 Re-hook：「90% 的人在 X 做錯」
+- CTA 觸發詞 = 教程主題的單字
+
+【Re-hook 機制（5 種結構通用）】
+影片到 30-35% 處觀眾注意力會渙散、必須拋第二個懸念。
+位置：第 30% 處（教程型）或 35% 處（清單型）
+句型：
+- 「但這還不是最關鍵的⋯」
+- 「接下來這一步 99% 的人會做錯⋯」
+- 「結果你知道發生什麼事嗎⋯」
+
+【CTA 3 種類型】
+
+① 微互動（承諾度低）
+觸發詞：「按❤️」「打+1」「留 emoji」
+用途：建立熱度、養粉絲互動慣性
+適合：個人故事影片（不適合硬推產品）
+
+② 時間導向（承諾度中）
+觸發詞：「這週五截止」「前 30 名」「明早 9 點開放」
+用途：FOMO、損失趨避
+適合：有檔期的活動、有名額的課程
+
+③ 價值交換（承諾度高）
+觸發詞：「留言『3』我傳清單」「打『SOP』私訊你」
+用途：收名單、建漏斗
+適合：高轉化導流影片
+
+【CTA 鐵則】
+- 觸發詞 ≤ 3 字、優先單字 / 數字 / emoji
+- 「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%)、差 30 倍
+- 禁用「點 bio 連結」「私訊我」「想要的話」
+
+【價值交換 CTA 必配兩則自動回覆】
+第一則（兌現 + 打破慣性、120 字內）：
+1. 給承諾物 → [連結]
+2. 一句洞察讓他繼續看第二則
+範例：「攻略來了 → [連結]。但我想說一件事：光有攻略大部分人還是會卡住、原因在第二則。」
+
+第二則（脈絡 + 低門檻 CTA、150 字內）：
+1. 課程/服務名稱 + 合辦方
+2. 一個讓他相信規模的數字
+3. 低門檻行動（免費 + 具體時間 + 名額限制）
+
+【我要請你做的事】
+依我下方提供的真實個人故事素材、用「教育個人故事」結構（起 → 承 → 轉 → 合 → 升華）寫一支 60 秒短影音腳本。
+個人故事絕對不要硬推產品、CTA 一律用微互動「按愛心」。
+
+【五段式時間分配】
+① Hook（0-5 秒）：場景錨點 + 反差留懸念
+② 起（5-20 秒）：3 個動作描述（不是感受）
+③ 承轉（20-40 秒）：具體事件 + 1 句金句（可截圖）
+④ 合（40-55 秒）：反向定義 + Universal Lesson
+⑤ 升華 + CTA（55-60 秒）：價值觀 + 微互動 CTA
+
+【金句必須符合 4 種範式之一】
+A. 反向定義：「X 不是 Y、是 Z」
+B. 跨域比喻：「X 是 feature 不是 bug」
+C. 反問逼思考：「為什麼...卻...？」
+D. 普世道理+數字反差：「N 個 X、最後只有 1 個 Y」
+
+【請依此格式產出】
+
+▼ 完整 60 秒腳本
+
+[Hook · 0-5s]
+"..."
+
+[起 · 5-20s]
+"..."
+
+[承轉 · 20-40s]
+"..."（包含「別人說的金句」）
+
+[合 · 40-55s]
+"..."（反向定義 + Universal Lesson）
+
+[升華 + CTA · 55-60s]
+"..."
+
+▼ 逐段拆解
+| 段落 | 在做什麼 | 為什麼這樣寫 |
+|---|---|---|
+| Hook | ... | ... |
+| 起 | ... | ... |
+| 承轉 | ... | ... |
+| 合 | ... | ... |
+| CTA | ... | ... |
+
+▼ 金句檢查
+- 你選用的金句符合 4 種範式哪一種？
+- 為什麼這句最容易被截圖到 IG 限動？
+
+▼ 具體標記檢查
+- 整支腳本有幾個具體標記？（年齡 / 地點 / 數字 / 品牌 / 人名）
+- 目標至少 5 個、列出所有出現的標記
+
+▼ 拍攝建議
+- 應用什麼情緒念 Hook、什麼情緒念金句
+- 哪段需要 B-roll、哪段純臉部特寫
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的產業】
+<i>{{請填產業}}</i>
+
+【我的低谷時刻】（必須具體：年齡 + 地點 + 數字）
+<i>{{範例：23 歲在新北市家樂福當倉管月薪 28K}}</i>
+
+【我那時候每天的「動作」3 個】（動詞、不是形容詞）
+<i>{{請列 3 個。範例：接案到凌晨 4 點、灌咖啡到胃痛、訊息上千則沒回}}</i>
+
+【轉折點：誰說了 / 做了什麼讓我頓悟】
+<i>{{範例：第 28 個客戶跟我說「你交件不錯但我不知道你是誰」}}</i>
+
+【我學到的「普世道理」】（一句話總結）
+<i>{{範例：個人品牌不是炫耀、是讓客戶在記得你之前先信任你}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始產出 60 秒個人故事腳本。</div></div>
+</section>
+
+<!-- ============ 09 · 1.6 結構 ③ 案例拆解 深度 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">09 / 13</span></div>
+  <h2 class="h">1.6　結構 ③ 案例拆解｜深度拆解</h2>
+  <h3 class="sub">教技能、拆框架、知識變現。Hormozi 系列、行銷顧問頻道最常用。建立專業權威首選。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：案例拆解 5 段式</div>
+  <table style="font-size:12.5px">
+    <tr><th width="80">段</th><th>秒數</th><th>這段在做什麼</th></tr>
+    <tr><td><b>① Hook</b></td><td>0–5s</td><td>用「案例研究」型 — 報具體成果（數字 + 對象）+ 用「不可思議的方法」留懸念</td></tr>
+    <tr><td><b>② 案例背景</b></td><td>5–15s</td><td>誰、做什麼、起點數字（這個案例為什麼值得拆）</td></tr>
+    <tr><td><b>③ 步驟 1–3</b></td><td>15–50s</td><td>逐步推進、每步驟有具體動作 + 數字變化（不是抽象建議）</td></tr>
+    <tr><td><b>④ 結果</b></td><td>50–55s</td><td>最終數字（從 X 變 Y、N 倍、N% 提升）</td></tr>
+    <tr><td><b>⑤ CTA</b></td><td>55–60s</td><td>價值交換（「完整 SOP」「框架圖」「截圖整理」）</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:8px"><b>為什麼案例拆解會爆：</b>① 真實案例 = 信任 ② 結構化步驟 = 「我也能照做」感 ③ 數字變化 = 觀眾儲存、轉發給朋友。</p></div>
+
+  <div class="section-block example"><div class="head">🔍 完整範例：健身產業 60 秒案例拆解逐段</div>
+  <div class="transcript" style="font-size:13px">
+  <b>[Hook · 0–5s]</b>「我學員小美 30 天瘦 5 公斤，她只改了 3 件事。完全沒運動。」<br>
+  <b>[案例背景 · 5–15s]</b>「小美 32 歲、上班族、產後 1 年沒瘦回來。<br>身高 158、體重 62、體脂 32%。<br>她每週只能擠出 2 小時的時間。」<br>
+  <b>[步驟 1 · 15–25s]</b>「第一件事：早餐改成 30g 蛋白質。<br>她原本早餐喝果汁、配麵包 — 升糖快、中午就餓。<br>改成蛋白飲 + 水煮蛋 + 燕麥。<br>第 7 天，她下午不再餓到吃零食。」<br>
+  <b>[步驟 2 · 25–35s]</b>「第二件事：晚餐 8 點前吃完、不吃宵夜。<br>她原本 10 點下班、配啤酒滷味。<br>改成 7 點吃晚餐、9 點刷牙。<br>第 14 天，體重掉 1.5 公斤。」<br>
+  <b>[步驟 3 · 35–50s]</b>「第三件事：每天走路 8,000 步。<br>她沒去健身房、沒做 HIIT。<br>就是上班走捷運多 2 站、午休散步 20 分。<br>第 30 天，體重從 62 變 57、體脂從 32% 降到 27%。」<br>
+  <b>[結果 + CTA · 50–60s]</b>「30 天 5 公斤、5% 體脂、零運動。<br>想要她的完整菜單？留言『菜單』我私訊你。」
+  </div>
+  <table style="font-size:12px;margin-top:8px">
+    <tr><th width="80">段</th><th>這段在做的事</th><th>為什麼這樣寫</th></tr>
+    <tr><td>Hook</td><td>具體結果（30 天 5 公斤）+ 反直覺（完全沒運動）</td><td>數字 + 反常識 = 立刻停下</td></tr>
+    <tr><td>案例背景</td><td>5 個具體數字（年齡 / 身高 / 體重 / 體脂 / 時間）</td><td>越具體 = 越真實；觀眾自我對標</td></tr>
+    <tr><td>步驟 1–3</td><td>每步驟 = 原本動作 → 改後動作 → 第 N 天變化</td><td>「原本 vs 改後」對照 + 進度數字 = 可複製感</td></tr>
+    <tr><td>結果</td><td>3 個數字並陳（5 公斤 / 5% / 零運動）</td><td>三組數字最容易記、最容易轉發</td></tr>
+    <tr><td>CTA</td><td>「菜單」單字 + Lead Magnet</td><td>觀眾看完才會想「我也要試」</td></tr>
+  </table></div>
+
+  <div class="section-block example"><div class="head">🔍 5 產業 × 案例拆解骨架對照</div>
+  <table style="font-size:12px">
+    <tr><th width="60">產業</th><th>案例對象</th><th>3 個步驟（具體動作）</th><th>結果數字</th></tr>
+    <tr><td><b>保養</b></td><td>學員 / 客人 / 自己</td><td>① 砍到 3 罐 ② 換成分 ③ 防曬補</td><td>3 個月 / 毛孔縮 50% / 省 8K</td></tr>
+    <tr><td><b>課程</b></td><td>第 1 個學員</td><td>① 定位句 ② 7 天 Hook ③ 自動回覆</td><td>30 天 / 接到第 1 個案 / NT$ 3 萬</td></tr>
+    <tr><td><b>餐廳</b></td><td>業者 / 學員店家</td><td>① 簡化菜單 ② 預約制 ③ IG 限動</td><td>3 個月 / 翻桌 + 1.5 倍 / 多 12 萬</td></tr>
+    <tr><td><b>健身</b></td><td>學員小美</td><td>① 蛋白早餐 ② 8 點前晚餐 ③ 8,000 步</td><td>30 天 / -5 kg / -5% 體脂</td></tr>
+    <tr><td><b>自媒體</b></td><td>學員 / 自己</td><td>① Hook 6 種 ② 月排程 ③ CTA + 自動回覆</td><td>30 天 / 0 → 1 個客戶 / NT$ 5 萬</td></tr>
+  </table></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · 把你的學員案例變成爆款腳本</div>
+  <div class="code"><span class="label">CASE DEEP</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【5 種腳本結構公式】
+
+① PAS 問題解決（賣課推產品最強）
+公式：Hook → P 痛點 → A 攪動 → S 解方 → CTA
+- P：列觀眾每天的「動作流程」（不是感受）
+- A：差距 + 時間遞延（一個月後 / 三個月後 / 一年後）
+- S：結構化解方（N 步驟 / N 工具 / N 原則、每步 ≤ 15 字）
+
+② 教育個人故事（建立 IP）
+公式：Hook → 起 → 承轉 → 合 → 升華 + CTA
+- 起：3 個動作描述（不是感受）
+- 承轉：別人說的 1 句金句（最容易截圖）
+- 合：反向定義 + Universal Lesson（「如果你 X、那就 Y」）
+- 升華：價值觀 + 微互動 CTA（不硬推）
+
+③ 案例拆解（建立權威）
+公式：Hook → 案例背景 → 步驟 1-3 → 結果 → CTA
+- 背景：5 個具體數字（年齡/性別/起點數字/時間）
+- 步驟：每步 = 原本動作 → 改後動作 → 第 N 天進度
+- 結果：3 組數字並陳
+
+④ 清單型（衝觸及最易）
+公式：Hook（N 個 X、最後一個 N% 中）→ 項目 1-N → 結尾不總結
+- 項目數 5 個是黃金值
+- 每項 ≤ 12 秒
+- 第 35% 處放 Re-hook：「但接下來這兩個才是真的關鍵」
+- 結尾微互動「打 +N」
+
+⑤ 教程型（衝儲存最高）
+公式：Hook → 材料 → 步驟 → Re-hook → 成果 + CTA
+- 材料必須具體規格數量
+- 每步驟 = 動作 + 為什麼這樣做
+- 第 30% 處 Re-hook：「90% 的人在 X 做錯」
+- CTA 觸發詞 = 教程主題的單字
+
+【Re-hook 機制（5 種結構通用）】
+影片到 30-35% 處觀眾注意力會渙散、必須拋第二個懸念。
+位置：第 30% 處（教程型）或 35% 處（清單型）
+句型：
+- 「但這還不是最關鍵的⋯」
+- 「接下來這一步 99% 的人會做錯⋯」
+- 「結果你知道發生什麼事嗎⋯」
+
+【CTA 3 種類型】
+
+① 微互動（承諾度低）
+觸發詞：「按❤️」「打+1」「留 emoji」
+用途：建立熱度、養粉絲互動慣性
+適合：個人故事影片（不適合硬推產品）
+
+② 時間導向（承諾度中）
+觸發詞：「這週五截止」「前 30 名」「明早 9 點開放」
+用途：FOMO、損失趨避
+適合：有檔期的活動、有名額的課程
+
+③ 價值交換（承諾度高）
+觸發詞：「留言『3』我傳清單」「打『SOP』私訊你」
+用途：收名單、建漏斗
+適合：高轉化導流影片
+
+【CTA 鐵則】
+- 觸發詞 ≤ 3 字、優先單字 / 數字 / emoji
+- 「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%)、差 30 倍
+- 禁用「點 bio 連結」「私訊我」「想要的話」
+
+【價值交換 CTA 必配兩則自動回覆】
+第一則（兌現 + 打破慣性、120 字內）：
+1. 給承諾物 → [連結]
+2. 一句洞察讓他繼續看第二則
+範例：「攻略來了 → [連結]。但我想說一件事：光有攻略大部分人還是會卡住、原因在第二則。」
+
+第二則（脈絡 + 低門檻 CTA、150 字內）：
+1. 課程/服務名稱 + 合辦方
+2. 一個讓他相信規模的數字
+3. 低門檻行動（免費 + 具體時間 + 名額限制）
+
+【我要請你做的事】
+依我下方提供的真實學員案例、用「案例拆解」結構寫一支 60 秒短影音腳本。
+
+【五段式時間分配】
+① Hook（0-5 秒）：結果 + 反直覺（「沒做 X 卻達成 Y」）
+② 案例背景（5-15 秒）：5 個具體數字（年齡/性別/起點/時間/限制）
+③ 步驟 1-3（15-50 秒）：每步 = 原本 → 改後 → 第 N 天進度
+④ 結果（50-55 秒）：3 組數字並陳
+⑤ CTA（55-60 秒）：價值交換 + 單字觸發詞
+
+【中段 Re-hook】
+第 35 秒處（步驟 2 之後）必含一句：「但這還不是最關鍵的⋯」
+
+【請依此格式產出】
+
+▼ 完整 60 秒腳本
+[Hook · 0-5s] "..."
+[案例背景 · 5-15s] "..."
+[步驟 1 · 15-25s] "..."
+[步驟 2 · 25-35s] "..."
+[Re-hook · 35s] "..."
+[步驟 3 · 35-50s] "..."
+[結果 · 50-55s] "..."
+[CTA · 55-60s] "..."
+
+▼ 逐段拆解表
+| 段落 | 包含的數字 | 為什麼這樣寫 |
+|---|---|---|
+
+▼ 數字檢查
+- 整支腳本出現多少組數字？（目標至少 10 組）
+- 每個步驟都有「原本 vs 改後」對照嗎？
+- 結果是不是 3 組數字並陳？
+
+▼ 替換方案（如果你的案例不夠強）
+- 提示如何用較弱的案例也能寫出 80% 效果的腳本
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的產業】
+<i>{{請填產業}}</i>
+
+【案例對象】（可匿名，但必須具體）
+<i>{{範例：學員小美、32 歲、上班族、產後 1 年沒瘦回來、身高 158、體重 62、體脂 32%}}</i>
+
+【3 個關鍵步驟】（每步：原本動作 → 改後動作）
+1. <i>{{範例：原本早餐喝果汁配麵包 → 改成 30g 蛋白質：蛋白飲加水煮蛋加燕麥}}</i>
+2. <i>{{...}}</i>
+3. <i>{{...}}</i>
+
+【最終結果】（3 組數字並陳）
+<i>{{範例：30 天 / -5 公斤 / -5% 體脂 / 完全沒運動}}</i>
+
+【我的 Lead Magnet】
+<i>{{範例：她的完整 30 天菜單}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始產出 60 秒案例拆解腳本。</div></div>
+</section>
+
+<!-- ============ 10 · 1.7 結構 ④ 清單型 深度 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">10 / 13</span></div>
+  <h2 class="h">1.7　結構 ④ 清單型｜深度拆解</h2>
+  <h3 class="sub">最容易上手、最容易養追看慣性。「N 個 X」格式 — 任何產業任何主題都能套。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：清單型結構公式</div>
+  <table style="font-size:12.5px">
+    <tr><th width="80">段</th><th>秒數</th><th>這段在做什麼</th></tr>
+    <tr><td><b>① Hook</b></td><td>0–5s</td><td>「N 個 [動詞] 的 [名詞]」+「不需要 [大家以為要的條件]」</td></tr>
+    <tr><td><b>② 拆疑（選用）</b></td><td>5–8s</td><td>「這跟你以為的不一樣」「最後一個最重要」設預期</td></tr>
+    <tr><td><b>③ 項目 1</b></td><td>8–18s</td><td>每項目格式：「動詞 + 名詞 + 具體數字 / 動作」</td></tr>
+    <tr><td><b>④ 項目 2–N</b></td><td>18–55s</td><td>節奏要快、每項 6–10 秒、不拖戲</td></tr>
+    <tr><td><b>⑤ 結尾</b></td><td>55–60s</td><td>可不總結（讓觀眾自己反芻）或微互動 CTA</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:8px"><b>為什麼清單型會爆：</b>① 數字標題（5 個 / 7 個）= 建立預期心理 ② 「最後一個最厲害」= 確保完播 ③ 結構容易記 = 觀眾儲存重看。<b>建議項目數：5 個是黃金值（3 個太少、7 個太累）。</b></p></div>
+
+  <div class="section-block example"><div class="head">🔍 完整範例：自媒體產業 60 秒清單型腳本逐段</div>
+  <div class="transcript" style="font-size:13px">
+  <b>[Hook · 0–5s]</b>「2026 個人品牌新手千萬不能做的 5 件事。最後一個 90% 的人都中。」<br>
+  <b>[項目 1 · 5–15s]</b>「<b>第一</b>：Hook 寫『大家好我是』。<br>觀眾 0.8 秒滑掉。Hook 是「製造資訊缺口」，不是自我介紹。」<br>
+  <b>[項目 2 · 15–25s]</b>「<b>第二</b>：結尾說『點個讚追蹤一下』。<br>追蹤率不會因為你拜託而上升、會因為你的內容值得才上升。」<br>
+  <b>[項目 3 · 25–35s]</b>「<b>第三</b>：主題每週換。<br>演算法是配對引擎、你跳主題等於告訴它『不知道要推給誰看』。」<br>
+  <b>[Re-hook · 35–38s]</b>「但接下來這兩個才是真的關鍵。」<br>
+  <b>[項目 4 · 38–48s]</b>「<b>第四</b>：拍 5 分鐘長片。<br>新手帳號完播率撐不住、平均看 12 秒就走、演算法直接斷流量。」<br>
+  <b>[項目 5 · 48–58s]</b>「<b>第五（90% 中的那個）</b>：等粉絲破萬才開始賣。<br>粉絲 500 開始賣的人，破萬時月入 5 萬；等到 1 萬才開始的人，要再 6 個月才會接到第 1 個客戶。」<br>
+  <b>[結尾 · 58–60s]</b>「你中幾個？打『+1 / +2 / +3 / +4 / +5』。」
+  </div>
+  <table style="font-size:12px;margin-top:8px">
+    <tr><th width="80">段</th><th>這段在做的事</th><th>為什麼這樣寫</th></tr>
+    <tr><td>Hook</td><td>數字（5）+ 反向（千萬不能做）+ 預告（最後一個 90% 中）</td><td>未閉合的「90% 中的是哪個」= 必須看完</td></tr>
+    <tr><td>每項目</td><td>動詞開頭 + 具體錯誤 + 一句解釋</td><td>節奏快 = 不拖戲；每項 ≤ 12 秒</td></tr>
+    <tr><td>Re-hook</td><td>「但接下來這兩個才是真的關鍵」</td><td>35% 處重置注意力 = 完播率拉升</td></tr>
+    <tr><td>項目 5</td><td>具體數字案例對照（500 vs 1 萬）</td><td>「90% 中的那個」要最有衝擊力 = 截圖</td></tr>
+    <tr><td>結尾</td><td>「打 +N」微互動</td><td>讓觀眾自我盤點 = 留言率拉高</td></tr>
+  </table></div>
+
+  <div class="section-block example"><div class="head">🔍 5 產業 × 清單型骨架對照</div>
+  <table style="font-size:12px">
+    <tr><th width="60">產業</th><th>標題框架</th><th>5 個項目方向（範例）</th></tr>
+    <tr><td><b>保養</b></td><td>「醫師都不推的 5 種保養品」</td><td>清潔過度 / 化妝水拍打 / 高濃度天天用 / 多重精華 / 不擦防曬</td></tr>
+    <tr><td><b>課程</b></td><td>「個人品牌新手 5 大致命錯誤」</td><td>Hook 自我介紹 / 求追蹤 / 主題每週換 / 5 分鐘長片 / 等破萬</td></tr>
+    <tr><td><b>餐廳</b></td><td>「餐廳老闆少賺一半的 5 個習慣」</td><td>菜單太多 / 不訂位 / 不發限動 / 沒外帶包裝 / 不收 LINE</td></tr>
+    <tr><td><b>健身</b></td><td>「練不出腹肌的 5 個原因」</td><td>有氧太多 / 蛋白不夠 / 睡不足 / 重訓低強度 / 體脂沒先測</td></tr>
+    <tr><td><b>自媒體</b></td><td>「演算法討厭你的 5 個原因」</td><td>跳主題 / 留言 0 / 看完率低 / 標題自介 / 用拒絕詞</td></tr>
+  </table></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · 套你的領域寫 5 項清單腳本</div>
+  <div class="code"><span class="label">LIST DEEP</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【5 種腳本結構公式】
+
+① PAS 問題解決（賣課推產品最強）
+公式：Hook → P 痛點 → A 攪動 → S 解方 → CTA
+- P：列觀眾每天的「動作流程」（不是感受）
+- A：差距 + 時間遞延（一個月後 / 三個月後 / 一年後）
+- S：結構化解方（N 步驟 / N 工具 / N 原則、每步 ≤ 15 字）
+
+② 教育個人故事（建立 IP）
+公式：Hook → 起 → 承轉 → 合 → 升華 + CTA
+- 起：3 個動作描述（不是感受）
+- 承轉：別人說的 1 句金句（最容易截圖）
+- 合：反向定義 + Universal Lesson（「如果你 X、那就 Y」）
+- 升華：價值觀 + 微互動 CTA（不硬推）
+
+③ 案例拆解（建立權威）
+公式：Hook → 案例背景 → 步驟 1-3 → 結果 → CTA
+- 背景：5 個具體數字（年齡/性別/起點數字/時間）
+- 步驟：每步 = 原本動作 → 改後動作 → 第 N 天進度
+- 結果：3 組數字並陳
+
+④ 清單型（衝觸及最易）
+公式：Hook（N 個 X、最後一個 N% 中）→ 項目 1-N → 結尾不總結
+- 項目數 5 個是黃金值
+- 每項 ≤ 12 秒
+- 第 35% 處放 Re-hook：「但接下來這兩個才是真的關鍵」
+- 結尾微互動「打 +N」
+
+⑤ 教程型（衝儲存最高）
+公式：Hook → 材料 → 步驟 → Re-hook → 成果 + CTA
+- 材料必須具體規格數量
+- 每步驟 = 動作 + 為什麼這樣做
+- 第 30% 處 Re-hook：「90% 的人在 X 做錯」
+- CTA 觸發詞 = 教程主題的單字
+
+【Re-hook 機制（5 種結構通用）】
+影片到 30-35% 處觀眾注意力會渙散、必須拋第二個懸念。
+位置：第 30% 處（教程型）或 35% 處（清單型）
+句型：
+- 「但這還不是最關鍵的⋯」
+- 「接下來這一步 99% 的人會做錯⋯」
+- 「結果你知道發生什麼事嗎⋯」
+
+【CTA 3 種類型】
+
+① 微互動（承諾度低）
+觸發詞：「按❤️」「打+1」「留 emoji」
+用途：建立熱度、養粉絲互動慣性
+適合：個人故事影片（不適合硬推產品）
+
+② 時間導向（承諾度中）
+觸發詞：「這週五截止」「前 30 名」「明早 9 點開放」
+用途：FOMO、損失趨避
+適合：有檔期的活動、有名額的課程
+
+③ 價值交換（承諾度高）
+觸發詞：「留言『3』我傳清單」「打『SOP』私訊你」
+用途：收名單、建漏斗
+適合：高轉化導流影片
+
+【CTA 鐵則】
+- 觸發詞 ≤ 3 字、優先單字 / 數字 / emoji
+- 「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%)、差 30 倍
+- 禁用「點 bio 連結」「私訊我」「想要的話」
+
+【價值交換 CTA 必配兩則自動回覆】
+第一則（兌現 + 打破慣性、120 字內）：
+1. 給承諾物 → [連結]
+2. 一句洞察讓他繼續看第二則
+範例：「攻略來了 → [連結]。但我想說一件事：光有攻略大部分人還是會卡住、原因在第二則。」
+
+第二則（脈絡 + 低門檻 CTA、150 字內）：
+1. 課程/服務名稱 + 合辦方
+2. 一個讓他相信規模的數字
+3. 低門檻行動（免費 + 具體時間 + 名額限制）
+
+【我要請你做的事】
+依我下方提供的條件、用「清單型」結構寫一支 60 秒短影音腳本。
+
+【清單型結構】
+① Hook（0-5 秒）：數字 + 反向 + 「最後一個 X% 中」
+② 拆疑（5-8 秒）：可選、「這跟你以為的不一樣」設預期
+③ 項目 1-5（8-55 秒）：每項目格式：動詞 + 具體錯誤 + 1 句因果解釋
+④ 中段 Re-hook（第 35% 處 ≈ 第 22 秒）：「但接下來這兩個才是真的關鍵」
+⑤ 結尾（55-60 秒）：微互動「打 +N」讓觀眾自我盤點
+
+【硬規則】
+- 5 個項目是黃金值（3 個太少、7 個太累）
+- 每項 ≤ 12 秒
+- 整支至少 7 個具體標記（數字 / 品牌 / 時間）
+- 結尾不下總結結論（讓觀眾自己反芻）
+
+【請依此格式產出】
+
+▼ 完整 60 秒腳本
+[Hook · 0-5s] "..."
+[項目 1 · 5-15s] "第一：..."
+[項目 2 · 15-22s] "第二：..."
+[Re-hook · 22s] "但接下來這兩個才是真的關鍵。"
+[項目 3 · 22-32s] "第三：..."
+[項目 4 · 32-42s] "第四：..."
+[項目 5 · 42-58s] "第五（90% 中的那個）：..."
+[結尾 · 58-60s] "你中幾個？打 +1、+2、+3、+4、+5。"
+
+▼ 5 項排序檢查
+- 衝擊力最強的項目放最後了嗎？
+- 每項是不是「動詞開頭 + 具體錯誤 + 一句因果」？
+- 5 項都 ≤ 12 秒嗎？
+
+▼ Re-hook 位置檢查
+- Re-hook 在第 35% 處（第 21-23 秒）？
+- 如果位置錯了、指出該移到哪
+
+▼ 標記檢查
+- 整支腳本有幾個具體標記？
+- 列出所有標記
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的產業】
+<i>{{請填產業}}</i>
+
+【清單主題】（用「N 個 / 不能 / 大忌 / 推薦」框架）
+<i>{{範例：2026 個人品牌新手千萬不能做的 5 件事 / 醫師都不推的 5 種保養品}}</i>
+
+【5 個項目】（每個含「具體錯誤動作」+「一句因果」）
+1. <i>{{範例：Hook 寫『大家好我是』→ 觀眾 0.8 秒滑掉}}</i>
+2. <i>{{...}}</i>
+3. <i>{{...}}</i>
+4. <i>{{...}}</i>
+5. <i>{{...}}</i>
+
+【哪個項目衝擊最強要放最後？】（從上面 5 個中挑）
+<i>{{範例：第 5 項「等粉絲破萬才開始賣」是最反直覺的、放最後}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始產出 60 秒清單型腳本。</div></div>
+</section>
+
+<!-- ============ 11 · 1.8 結構 ⑤ 教程型 深度 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">11 / 13</span></div>
+  <h2 class="h">1.8　結構 ⑤ 教程型｜深度拆解（含中段 Re-hook 機制）</h2>
+  <h3 class="sub">step-by-step 操作、食譜、SOP、工具教學。儲存率最高、最容易轉發。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：教程型結構公式</div>
+  <table style="font-size:12.5px">
+    <tr><th width="80">段</th><th>秒數</th><th>這段在做什麼</th></tr>
+    <tr><td><b>① Hook</b></td><td>0–5s</td><td>「N 步驟做出 X」+ 反直覺條件（「不用 Y」「只要 Z」）</td></tr>
+    <tr><td><b>② 材料 / 工具</b></td><td>5–10s</td><td>列出觀眾需要準備的東西 — 越具體越好（規格 / 數量 / 牌子）</td></tr>
+    <tr><td><b>③ 步驟 1–N</b></td><td>10–50s</td><td>每步驟有清楚因果關係、不能跳步、不能假設觀眾「應該知道」</td></tr>
+    <tr><td><b>④ Re-hook</b></td><td>第 30% 處</td><td>「但這還不是最關鍵的…」「接下來這一步 99% 的人會做錯…」</td></tr>
+    <tr><td><b>⑤ 成果 + CTA</b></td><td>50–60s</td><td>成品展示 + 價值交換 CTA（傳完整 SOP / 影片版 / PDF）</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:8px"><b>為什麼教程型儲存率最高：</b>① 步驟清楚 = 觀眾儲存「之後照做」 ② 成品 = 觀眾想 tag 朋友 ③ 完整 SOP 是天然的 Lead Magnet。<b>關鍵：Re-hook 必須放在第 30% 處</b>，否則完播率到 40% 就斷崖。</p></div>
+
+  <div class="section-block example"><div class="head">🔍 完整範例：餐廳產業 60 秒教程腳本逐段（含 Re-hook）</div>
+  <div class="transcript" style="font-size:13px">
+  <b>[Hook · 0–5s]</b>「在家做出店裡牛肉麵、3 步驟搞定。不用滷包、不用紅燒醬。」<br>
+  <b>[材料 · 5–12s]</b>「準備：牛肋條 600g、洋蔥 1 顆、番茄 2 顆、豆瓣醬 2 匙、米酒 50ml、薑 3 片、青蔥 2 根。<br>湯麵 4 人份。」<br>
+  <b>[步驟 1 · 12–22s]</b>「<b>第一步</b>：牛肋條切 3 公分塊、川燙 2 分鐘去血水。<br>關鍵：水滾再下肉、不然腥味鎖在裡面。」<br>
+  <b>[Re-hook · 22–25s]</b>「接下來這一步、90% 的人在家做都做錯。」<br>
+  <b>[步驟 2 · 25–40s]</b>「<b>第二步</b>：洋蔥切丁、番茄去皮切塊、爆香薑片。<br>豆瓣醬下鍋炒到出紅油 — <b>關鍵就在這裡：要炒 90 秒、不能炒 30 秒</b>。<br>30 秒香氣出不來、90 秒湯頭才有層次。<br>然後下牛肉拌炒、米酒嗆鍋、加水蓋過食材。」<br>
+  <b>[步驟 3 · 40–50s]</b>「<b>第三步</b>：燉 90 分鐘、最後 10 分鐘下青蔥。<br>麵另外煮、湯肉澆上去、撒香菜。」<br>
+  <b>[成果 + CTA · 50–60s]</b>「在家就是店裡的味道。<br>想要完整食譜 + 比例表、私訊『牛肉麵』我傳給你。」
+  </div>
+  <table style="font-size:12px;margin-top:8px">
+    <tr><th width="80">段</th><th>這段在做的事</th><th>為什麼這樣寫</th></tr>
+    <tr><td>Hook</td><td>「3 步驟」+ 反直覺「不用滷包」</td><td>具體步驟數 + 反常識 = 觀眾停下</td></tr>
+    <tr><td>材料</td><td>每個食材精確到重量 / 顆數 / 匙數</td><td>觀眾覺得「我可以照做」 = 儲存</td></tr>
+    <tr><td>步驟 1</td><td>動作 + 關鍵原因（「不然腥味鎖在裡面」）</td><td>不是命令、是教觀眾「為什麼」 = 學會</td></tr>
+    <tr><td>Re-hook</td><td>「90% 的人做錯」</td><td>第 30% 處重置注意力 = 完播率不斷</td></tr>
+    <tr><td>步驟 2</td><td>具體秒數對照(30 秒 vs 90 秒)</td><td>數字精確 = 專業感 + 可驗證</td></tr>
+    <tr><td>CTA</td><td>「牛肉麵」3 字 + 完整食譜</td><td>觀眾已經想做了 = 高轉換點</td></tr>
+  </table></div>
+
+  <div class="section-block example"><div class="head">🔍 5 產業 × 教程型骨架對照</div>
+  <table style="font-size:12px">
+    <tr><th width="60">產業</th><th>教程主題</th><th>3–4 個關鍵步驟</th></tr>
+    <tr><td><b>保養</b></td><td>「3 分鐘晨間保養 SOP」</td><td>① 洗 30 秒 ② 化妝水拍 5 下 ③ 精華 3 滴 ④ 防曬一元硬幣大</td></tr>
+    <tr><td><b>課程</b></td><td>「30 分鐘寫完 1 支 Reels 腳本」</td><td>① 選 1 個 Hook ② 套 PAS 結構 ③ CTA 單字 ④ 跑 AI 提示詞檢查</td></tr>
+    <tr><td><b>餐廳</b></td><td>「在家做店裡牛肉麵」</td><td>① 川燙 ② 豆瓣醬炒 90 秒 ③ 燉 90 分鐘 ④ 最後下蔥</td></tr>
+    <tr><td><b>健身</b></td><td>「20 分鐘居家燃脂 SOP」</td><td>① 暖身 3 分 ② 4 動作 × 4 組 ③ 收操拉伸 5 分 ④ 蛋白補充</td></tr>
+    <tr><td><b>自媒體</b></td><td>「IG 自動回覆設定 5 步驟」</td><td>① 開 ManyChat ② 設關鍵字 ③ 寫第一則 ④ 寫第二則 ⑤ 測試</td></tr>
+  </table></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · 套你的教程寫完整腳本</div>
+  <div class="code"><span class="label">TUTORIAL DEEP</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【5 種腳本結構公式】
+
+① PAS 問題解決（賣課推產品最強）
+公式：Hook → P 痛點 → A 攪動 → S 解方 → CTA
+- P：列觀眾每天的「動作流程」（不是感受）
+- A：差距 + 時間遞延（一個月後 / 三個月後 / 一年後）
+- S：結構化解方（N 步驟 / N 工具 / N 原則、每步 ≤ 15 字）
+
+② 教育個人故事（建立 IP）
+公式：Hook → 起 → 承轉 → 合 → 升華 + CTA
+- 起：3 個動作描述（不是感受）
+- 承轉：別人說的 1 句金句（最容易截圖）
+- 合：反向定義 + Universal Lesson（「如果你 X、那就 Y」）
+- 升華：價值觀 + 微互動 CTA（不硬推）
+
+③ 案例拆解（建立權威）
+公式：Hook → 案例背景 → 步驟 1-3 → 結果 → CTA
+- 背景：5 個具體數字（年齡/性別/起點數字/時間）
+- 步驟：每步 = 原本動作 → 改後動作 → 第 N 天進度
+- 結果：3 組數字並陳
+
+④ 清單型（衝觸及最易）
+公式：Hook（N 個 X、最後一個 N% 中）→ 項目 1-N → 結尾不總結
+- 項目數 5 個是黃金值
+- 每項 ≤ 12 秒
+- 第 35% 處放 Re-hook：「但接下來這兩個才是真的關鍵」
+- 結尾微互動「打 +N」
+
+⑤ 教程型（衝儲存最高）
+公式：Hook → 材料 → 步驟 → Re-hook → 成果 + CTA
+- 材料必須具體規格數量
+- 每步驟 = 動作 + 為什麼這樣做
+- 第 30% 處 Re-hook：「90% 的人在 X 做錯」
+- CTA 觸發詞 = 教程主題的單字
+
+【Re-hook 機制（5 種結構通用）】
+影片到 30-35% 處觀眾注意力會渙散、必須拋第二個懸念。
+位置：第 30% 處（教程型）或 35% 處（清單型）
+句型：
+- 「但這還不是最關鍵的⋯」
+- 「接下來這一步 99% 的人會做錯⋯」
+- 「結果你知道發生什麼事嗎⋯」
+
+【CTA 3 種類型】
+
+① 微互動（承諾度低）
+觸發詞：「按❤️」「打+1」「留 emoji」
+用途：建立熱度、養粉絲互動慣性
+適合：個人故事影片（不適合硬推產品）
+
+② 時間導向（承諾度中）
+觸發詞：「這週五截止」「前 30 名」「明早 9 點開放」
+用途：FOMO、損失趨避
+適合：有檔期的活動、有名額的課程
+
+③ 價值交換（承諾度高）
+觸發詞：「留言『3』我傳清單」「打『SOP』私訊你」
+用途：收名單、建漏斗
+適合：高轉化導流影片
+
+【CTA 鐵則】
+- 觸發詞 ≤ 3 字、優先單字 / 數字 / emoji
+- 「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%)、差 30 倍
+- 禁用「點 bio 連結」「私訊我」「想要的話」
+
+【價值交換 CTA 必配兩則自動回覆】
+第一則（兌現 + 打破慣性、120 字內）：
+1. 給承諾物 → [連結]
+2. 一句洞察讓他繼續看第二則
+範例：「攻略來了 → [連結]。但我想說一件事：光有攻略大部分人還是會卡住、原因在第二則。」
+
+第二則（脈絡 + 低門檻 CTA、150 字內）：
+1. 課程/服務名稱 + 合辦方
+2. 一個讓他相信規模的數字
+3. 低門檻行動（免費 + 具體時間 + 名額限制）
+
+【我要請你做的事】
+依我下方提供的條件、用「教程型」結構寫一支 60 秒短影音腳本。
+
+【教程型結構】
+① Hook（0-5 秒）：N 步驟 + 反直覺條件（「不用 Y」「只要 Z」）
+② 材料（5-12 秒）：每樣具體規格、數量、品牌
+③ 步驟（12-50 秒）：每步 = 動作 + 為什麼這樣做
+④ Re-hook（第 30% 處 ≈ 第 18 秒）：「90% 的人在 X 做錯」
+⑤ 成果 + CTA（50-60 秒）：成品展示 + 價值交換（完整 SOP）
+
+【硬規則】
+- 每步驟必含具體數字（秒數 / 公克 / 角度 / 次數）
+- Re-hook 強制放在第 30% 處
+- CTA 觸發詞 = 教程主題的單字（如「牛肉麵」「腹肌」「SOP」）
+
+【請依此格式產出】
+
+▼ 完整 60 秒腳本
+[Hook · 0-5s] "..."
+[材料 · 5-12s] "..."
+[步驟 1 · 12-18s] "..."
+[Re-hook · 18s] "接下來這一步、90% 的人做都做錯。"
+[步驟 2 · 18-35s] "..."（步驟 2 必含「關鍵就在這裡」）
+[步驟 3 · 35-50s] "..."
+[成果 + CTA · 50-60s] "..."
+
+▼ 步驟拆解表
+| 步驟 | 動作 | 關鍵原因 | 具體數字 |
+|---|---|---|---|
+
+▼ 「90% 做錯那一步」分析
+- 你選的關鍵步驟為什麼是 90% 的人會做錯？
+- 為什麼把它放在 Re-hook 之後最有效？
+
+▼ 拍攝建議
+- 哪幾步需要俯視拍攝、哪幾步需要近距離特寫
+- 字幕重點：關鍵秒數要打字幕（例如「炒 90 秒」要打）
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的產業】
+<i>{{請填產業}}</i>
+
+【教程主題】
+<i>{{範例：在家做出店裡牛肉麵 3 步驟 / 3 分鐘晨間保養 SOP}}</i>
+
+【需要的材料 / 工具】（每樣具體規格、數量）
+<i>{{範例：牛肋條 600g、洋蔥 1 顆、番茄 2 顆、豆瓣醬 2 匙、米酒 50ml、薑 3 片、青蔥 2 根}}</i>
+
+【3-5 個步驟】（每步含動作 + 關鍵原因）
+1. <i>{{範例：川燙 2 分鐘去血水 — 水滾再下肉、不然腥味鎖在裡面}}</i>
+2. <i>{{...}}</i>
+3. <i>{{...}}</i>
+
+【90% 的人最常做錯的那一步】（這是 Re-hook 的關鍵）
+<i>{{範例：豆瓣醬只炒 30 秒 — 香氣出不來、要炒 90 秒湯頭才有層次}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始產出 60 秒教程型腳本。</div></div>
+</section>
+
+<!-- ============ 12 · 1.9 月排程 5 產業深度 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">12 / 13</span></div>
+  <h2 class="h">1.9　一個月 4 支｜5 產業深度排程</h2>
+  <h3 class="sub">每支腳本完整給：Hook（哪一種）+ 結構（哪一種）+ CTA（哪一種）+ 為什麼這樣排。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：黃金 4 支比例 + 為什麼這樣分</div>
+  <table style="font-size:12.5px">
+    <tr><th width="80">類型</th><th>佔比</th><th>常用結構</th><th>常用 Hook</th><th>常用 CTA</th></tr>
+    <tr><td><b>專業知識</b></td><td>2 支</td><td>③ 案例 / ④ 清單 / ⑤ 教程</td><td>① 秘密揭露 / ④ 反直覺</td><td>① 微互動 / ③ 價值交換</td></tr>
+    <tr><td><b>個人故事</b></td><td>1 支</td><td>② 教育個人故事</td><td>⑤ 個人經驗</td><td>① 微互動（不硬推）</td></tr>
+    <tr><td><b>高轉化導流</b></td><td>1 支</td><td>① PAS</td><td>⑥ 痛點問題 / ③ 直擊提問</td><td>③ 價值交換 + 兩則自動回覆</td></tr>
+  </table>
+  <p style="font-size:13px;margin-top:8px"><b>關鍵心法：</b>專業片（最多）是養 SEO 與信任資產、個人故事是放大鏡（每月 1 支讓觀眾記得「你這個人」）、高轉化片是收網（每月 1 支不會疲乏）。</p></div>
+
+  <div class="section-block example"><div class="head">🔍 保養品產業｜完整 4 支排程</div>
+  <table style="font-size:12px">
+    <tr><th width="60">週</th><th>類型</th><th>Hook（類型 + 句）</th><th>結構</th><th>CTA</th><th>為什麼這樣排</th></tr>
+    <tr><td>W1</td><td>專業</td><td>④ 反直覺：「保養品堆越多、皮膚屏障破得越快」</td><td>④ 清單型「醫師都不推的 5 種保養品」</td><td>① 微互動「中過幾項打 +N」</td><td>清單最易上手、反直覺 Hook 衝觸及</td></tr>
+    <tr><td>W2</td><td>專業</td><td>① 秘密揭露：「我訪 3 個皮膚科醫師，發現他們都不買的 1 種」</td><td>③ 案例拆解「學員 3 個月毛孔縮 50% 改了 3 件事」</td><td>① 微互動「同意按❤️」</td><td>專業 + 學員案例 = 信任 + 權威</td></tr>
+    <tr><td>W3</td><td>個人故事</td><td>⑤ 個人經驗：「23 歲皮膚最爛那年、一個月花 1 萬保養」</td><td>② 教育個人故事（金句：「你不是皮膚差，是太認真」）</td><td>① 微互動（不硬推）「同意按❤️」</td><td>把專業權威轉成「人味」、養觀眾記得「是你」</td></tr>
+    <tr><td>W4</td><td>高轉化</td><td>⑥ 痛點問題：「你買的精華液 70% 在浪費」</td><td>① PAS「4 步驟省 50% 保養費」</td><td>③ 價值交換「留言『3』傳 3 罐清單」+ 兩則自動回覆</td><td>前 3 週建立信任後 = 高轉化 CTA 才不會疲乏</td></tr>
+  </table></div>
+
+  <div class="section-block example"><div class="head">🔍 自媒體產業｜完整 4 支排程</div>
+  <table style="font-size:12px">
+    <tr><th width="60">週</th><th>類型</th><th>Hook</th><th>結構</th><th>CTA</th><th>為什麼這樣排</th></tr>
+    <tr><td>W1</td><td>專業</td><td>④ 反直覺：「演算法沒對你不公平、是你的內容讓它沒辦法挺」</td><td>④ 清單型「演算法討厭你的 5 個原因」</td><td>① 微互動「中幾個打 +N」</td><td>反直覺 + 清單 = 衝觸及、培養追蹤</td></tr>
+    <tr><td>W2</td><td>專業</td><td>③ 直擊提問:「你拍了 30 支還沒爆、問題是哪一支都沒做對？」</td><td>③ 案例拆解「學員 30 天 0 → 1 個客戶」</td><td>① 微互動「同意按❤️」</td><td>案例 = 結構化方法 = 觀眾儲存</td></tr>
+    <tr><td>W3</td><td>個人故事</td><td>⑤ 個人經驗：「20 歲接 30 案、淨利百萬、然後我做錯一件事」</td><td>② 教育個人故事（金句：「你交件不錯但我不知道你是誰」）</td><td>① 微互動「同意按❤️」</td><td>從專業老師變成「有故事的人」</td></tr>
+    <tr><td>W4</td><td>高轉化</td><td>⑥ 痛點問題：「你每天回 50 則 DM、停下來流量就歸零」</td><td>① PAS「30 天找到第一個客戶 3 步驟」</td><td>③ 價值交換「留言『一』傳完整 30 天表」+ 兩則自動回覆</td><td>痛點 + 結構化解方 + 兩則自動回覆 = 收網</td></tr>
+  </table></div>
+
+  <div class="section-block example"><div class="head">🔍 健身 / 課程 / 餐廳｜4 支排程速覽</div>
+  <table style="font-size:11.5px">
+    <tr><th width="60">產業</th><th>W1 專業</th><th>W2 專業</th><th>W3 個人故事</th><th>W4 高轉化</th></tr>
+    <tr><td><b>健身</b></td><td>④ 清單「練不出腹肌 5 原因」</td><td>③ 案例「學員 30 天 -5 kg 沒運動」</td><td>② 故事「26 歲胖到 92 那年」</td><td>① PAS「3 件事換體脂」+「菜單」CTA</td></tr>
+    <tr><td><b>課程</b></td><td>④ 清單「個人品牌 5 大致命錯」</td><td>⑤ 教程「30 分鐘寫完 Reels 腳本」</td><td>② 故事「22 歲服務首位 NBA 球星」</td><td>① PAS「找第一個客戶 3 步」+「一」CTA</td></tr>
+    <tr><td><b>餐廳</b></td><td>⑤ 教程「在家做店裡牛肉麵」</td><td>① 秘密揭露「招牌成本 47 賣 280」</td><td>② 故事「開店第 2 年差點收掉那晚」</td><td>① PAS「本週五限量 20 桌」+「訂位」CTA</td></tr>
+  </table></div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · 套你的定位產 4 支完整排程</div>
+  <div class="code"><span class="label">MONTHLY PLAN DEEP</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【5 種腳本結構公式】
+
+① PAS 問題解決（賣課推產品最強）
+公式：Hook → P 痛點 → A 攪動 → S 解方 → CTA
+- P：列觀眾每天的「動作流程」（不是感受）
+- A：差距 + 時間遞延（一個月後 / 三個月後 / 一年後）
+- S：結構化解方（N 步驟 / N 工具 / N 原則、每步 ≤ 15 字）
+
+② 教育個人故事（建立 IP）
+公式：Hook → 起 → 承轉 → 合 → 升華 + CTA
+- 起：3 個動作描述（不是感受）
+- 承轉：別人說的 1 句金句（最容易截圖）
+- 合：反向定義 + Universal Lesson（「如果你 X、那就 Y」）
+- 升華：價值觀 + 微互動 CTA（不硬推）
+
+③ 案例拆解（建立權威）
+公式：Hook → 案例背景 → 步驟 1-3 → 結果 → CTA
+- 背景：5 個具體數字（年齡/性別/起點數字/時間）
+- 步驟：每步 = 原本動作 → 改後動作 → 第 N 天進度
+- 結果：3 組數字並陳
+
+④ 清單型（衝觸及最易）
+公式：Hook（N 個 X、最後一個 N% 中）→ 項目 1-N → 結尾不總結
+- 項目數 5 個是黃金值
+- 每項 ≤ 12 秒
+- 第 35% 處放 Re-hook：「但接下來這兩個才是真的關鍵」
+- 結尾微互動「打 +N」
+
+⑤ 教程型（衝儲存最高）
+公式：Hook → 材料 → 步驟 → Re-hook → 成果 + CTA
+- 材料必須具體規格數量
+- 每步驟 = 動作 + 為什麼這樣做
+- 第 30% 處 Re-hook：「90% 的人在 X 做錯」
+- CTA 觸發詞 = 教程主題的單字
+
+【Re-hook 機制（5 種結構通用）】
+影片到 30-35% 處觀眾注意力會渙散、必須拋第二個懸念。
+位置：第 30% 處（教程型）或 35% 處（清單型）
+句型：
+- 「但這還不是最關鍵的⋯」
+- 「接下來這一步 99% 的人會做錯⋯」
+- 「結果你知道發生什麼事嗎⋯」
+
+【CTA 3 種類型】
+
+① 微互動（承諾度低）
+觸發詞：「按❤️」「打+1」「留 emoji」
+用途：建立熱度、養粉絲互動慣性
+適合：個人故事影片（不適合硬推產品）
+
+② 時間導向（承諾度中）
+觸發詞：「這週五截止」「前 30 名」「明早 9 點開放」
+用途：FOMO、損失趨避
+適合：有檔期的活動、有名額的課程
+
+③ 價值交換（承諾度高）
+觸發詞：「留言『3』我傳清單」「打『SOP』私訊你」
+用途：收名單、建漏斗
+適合：高轉化導流影片
+
+【CTA 鐵則】
+- 觸發詞 ≤ 3 字、優先單字 / 數字 / emoji
+- 「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%)、差 30 倍
+- 禁用「點 bio 連結」「私訊我」「想要的話」
+
+【價值交換 CTA 必配兩則自動回覆】
+第一則（兌現 + 打破慣性、120 字內）：
+1. 給承諾物 → [連結]
+2. 一句洞察讓他繼續看第二則
+範例：「攻略來了 → [連結]。但我想說一件事：光有攻略大部分人還是會卡住、原因在第二則。」
+
+第二則（脈絡 + 低門檻 CTA、150 字內）：
+1. 課程/服務名稱 + 合辦方
+2. 一個讓他相信規模的數字
+3. 低門檻行動（免費 + 具體時間 + 名額限制）
+
+【月排程黃金比例】
+- W1 + W2：2 支專業片（建立信任資產）
+- W3：1 支個人故事（建立 IP、養人味）
+- W4：1 支高轉化片（收網、用 PAS 結構）
+
+【類型對應結構與 Hook】
+- 專業片：常用清單 / 案例拆解 / 教程；Hook 用秘密揭露或反直覺；CTA 用微互動或價值交換
+- 個人故事：必用結構②；Hook 用個人經驗；CTA 用微互動不硬推
+- 高轉化：必用 PAS；Hook 用痛點問題；CTA 用價值交換 + 兩則自動回覆
+
+【強制規則】
+✓ 4 支貫穿「同一個 IP 人物」、不跳賽道
+✓ W3 個人故事必含具體年份 + 數字 + 金句
+✓ W4 高轉化用 PAS + 價值交換 + 兩則自動回覆
+✗ 不在同一個月做 2 支以上高轉化（會疲乏）
+✗ W1 不能是高轉化（沒建信任）
+
+【我要請你做的事】
+依我下方條件、排出本月 4 支腳本的完整表、每支給：
+1. 發片週次（W1/W2/W3/W4）
+2. 類型（專業/個人故事/高轉化）
+3. Hook 類型 + 完整 Hook 句
+4. 結構 + 為什麼選這個
+5. CTA + 觸發詞
+6. 一句話「為什麼這支放這週」
+7. 預估錄製時間（分鐘）
+
+【請依此格式產出】
+
+▼ 本月 4 支腳本排程表
+
+| 週 | 類型 | Hook 類型 | Hook 句 | 結構 | CTA 類型 | 觸發詞 | 排此週原因 | 錄製時間 |
+|---|---|---|---|---|---|---|---|---|
+| W1 | 專業 | ... | "..." | ... | ... | ... | ... | X 分 |
+| W2 | 專業 | ... | "..." | ... | ... | ... | ... | X 分 |
+| W3 | 個人故事 | ⑤ 個人經驗 | "..." | ② 教育個人故事 | ① 微互動 | ❤️ | 養人味、讓觀眾記得「你是誰」 | X 分 |
+| W4 | 高轉化 | ⑥ 痛點問題 | "..." | ① PAS | ③ 價值交換 | [單字] | 前 3 週建好信任、收網 | X 分 |
+
+▼ 4 支主題之間的串聯邏輯
+- 這 4 支怎麼串成一個「觀眾旅程」？
+- W1 → W2 → W3 → W4 之間的情緒曲線
+
+▼ 風險檢查
+- 有沒有跳賽道？（4 支必須圍繞「同一個專業」）
+- 有沒有重複觸發詞？（4 個 CTA 要不同）
+- W4 兩則自動回覆是否已備好？（之後可用 CTA 提示詞補）
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的產業】
+<i>{{請填}}</i>
+
+【我的專業 3 件事】
+<i>{{範例：① 成分學 ② 肌膚科學 ③ 簡化保養流程}}</i>
+
+【我的個人故事素材】（1-2 個低谷 + 年份 + 數字）
+<i>{{範例：23 歲皮膚最爛那年、一個月花 1 萬保養}}</i>
+
+【這個月主推】（只能 1 個產品 / 服務）
+<i>{{範例：3 罐保養組合、客單價 NT$ 2,980}}</i>
+
+【目標客戶】
+<i>{{範例：28-45 歲女性、月花 5,000+ 保養但越擦越糟}}</i>
+
+═══════════════════════════════════════════
+
+請現在開始產出本月 4 支排程表。</div></div>
+</section>
+
+<!-- ============ 13 · 1.10 PART 1 完整工作流 ============ -->
+<section class="slide" style="background:linear-gradient(135deg,#EAF7FC 0%,#FFFFFF 60%)">
+  <div class="s-head"><span class="brand">PART 1 · 短影音獲客腳本</span><span class="pg">13 / 13</span></div>
+  <h2 class="h">1.10　🎁 PART 1 完整工作流 + Skills 包</h2>
+  <h3 class="sub">把前 9 頁串成一條從 0 到拍攝提示卡的生產線。</h3>
+
+  <div class="section-block knowledge"><div class="head">📚 知識：完整工作流 5 步驟</div>
+  <table>
+    <tr><th width="60">Step</th><th>動作</th><th>產出</th><th>對應頁</th></tr>
+    <tr><td><b>1</b></td><td>定位診斷（我是誰、賣什麼、客戶是誰）</td><td>1 句個人定位</td><td>1.5</td></tr>
+    <tr><td><b>2</b></td><td>月主題排程（2 + 1 + 1 分配）</td><td>4 支主題表</td><td>1.5</td></tr>
+    <tr><td><b>3</b></td><td>Hook 量產（每支 6 種 × 5 句）</td><td>30 句挑 Top 1</td><td>1.2</td></tr>
+    <tr><td><b>4</b></td><td>結構配對（5 種選 1 + 完整短腳本）</td><td>30 秒腳本</td><td>1.3</td></tr>
+    <tr><td><b>5</b></td><td>CTA + 自動回覆（3 種選 1 + 兩則回覆）</td><td>可拍版本</td><td>1.4</td></tr>
+  </table></div>
+
+  <div class="row">
+    <div class="card"><span class="tag">SKILL</span><h5>content-scripter</h5>
+      <p>結構配對 / 月排程 / 拍攝提示卡輸出 / 三層架構檢查</p></div>
+    <div class="card"><span class="tag">SKILL</span><h5>content-scripter</h5>
+      <p>6 種 Hook × 5 句 = 30 句變體，附 Top 5 挑選邏輯</p></div>
+  </div>
+
+  <div class="section-block prompt"><div class="head">🤖 AI 提示詞 · 一鍵跑完整工作流</div>
+  <div class="code"><span class="label">FULL WORKFLOW</span><button class="copy">Copy</button>你是一位資深的內容策略總監，背景如下：
+- ViralArc AI 共同創辦人、累積超過 3 億流量
+- 服務過 15 位以上 NBA 球星的個人品牌
+- 專精台灣繁體中文短影音腳本設計
+
+請依照以下「語言規則」與「核心知識」執行任務、並嚴守「強制規則」。
+
+【語言規則】
+✓ 全程使用繁體中文台灣口語
+✓ 句尾偏好「、」分句，台灣 IG 創作者節奏
+✓ 行為描述優先（「你每天回 50 則 DM」優於「你很累」）
+✗ 禁止用詞：視頻、網絡、點讚、賦能、賽道、私域、變現、互聯網、走心、賦予、實現價值
+✗ 禁止抽象詞：成功、努力、堅持、加油、受用無窮、非常、超級
+✗ 禁止廣告開場：大家好我是、今天要分享、看到最後、歡迎大家
+
+【Hook 6 種類型（爆款驗證版）】
+
+① 秘密揭露型
+原型：Mark Tilbury「Apple 偷偷發布 4 個免費 AI 工具」單支 3M+
+邏輯：製造「我知道你不知道」的資訊落差
+句型：「沒人告訴你...」「業界其實...」「我發現一件事...」
+
+② 對比框架型
+原型：「月入 3 萬 vs 月入 30 萬的創作者、差別不在剪輯」
+邏輯：身份對標、觀眾本能想知道「我是哪一邊」
+句型：「A vs B、差別不在...」「同樣 X、有人 Y、有人 Z」
+
+③ 直擊提問型
+原型：Hormozi「你能在 24 小時內用手機生 30 支高品質短影音？」
+邏輯：蔡格尼克效應 — 未閉合的問題在大腦持續活躍
+句型：「為什麼...」「你能不能...」「如果...會怎樣？」
+
+④ 反直覺型
+原型：「每天發 IG 是 2026 最該停的事」
+邏輯：冒犯常識 → 觀眾留下來等你解釋
+句型：「停止 X」「不要再 Y」「X 是最蠢的決定」
+注意：用了之後後面 90% 必須能撐起這個論點
+
+⑤ 個人經驗型
+原型：Hormozi「26 歲關掉第 6 間健身房失去一切」71 萬觀看 7,215 留言
+邏輯：放下專家姿態、用真實感建立信任
+句型：「N 歲那年我...」「年份 + 地點 + 數字 + 反差留懸念」
+
+⑥ 痛點問題型
+原型：「如果你正為流量焦慮、覺得快被演算法逼瘋、請停下手邊的事」
+邏輯：第二人稱 + 行為描述 = 觀眾覺得「在說我」
+句型：「你每天...」「你剛剛...」「凌晨兩點還在...的你」
+
+【四項戒律 — 每個 Hook 出去前必過】
+① 一致性：畫面/聲音/文字必須傳達同一個訊息
+② 價值直達：第一秒切入重點、零鋪陳
+③ 清晰度：聽第一句就能瞬間明白主題
+④ 好奇心：植入「不看下去會難受」的懸念
+
+【Hook 硬規則】
+- 每句 ≤ 20 字、3 秒內唸得完
+- 「大家好」「今天要分享」「看到最後」出現任一個 → 重寫
+- 直述型「我要教你 X」(答案給完了) → 重寫
+
+【5 種腳本結構公式】
+
+① PAS 問題解決（賣課推產品最強）
+公式：Hook → P 痛點 → A 攪動 → S 解方 → CTA
+- P：列觀眾每天的「動作流程」（不是感受）
+- A：差距 + 時間遞延（一個月後 / 三個月後 / 一年後）
+- S：結構化解方（N 步驟 / N 工具 / N 原則、每步 ≤ 15 字）
+
+② 教育個人故事（建立 IP）
+公式：Hook → 起 → 承轉 → 合 → 升華 + CTA
+- 起：3 個動作描述（不是感受）
+- 承轉：別人說的 1 句金句（最容易截圖）
+- 合：反向定義 + Universal Lesson（「如果你 X、那就 Y」）
+- 升華：價值觀 + 微互動 CTA（不硬推）
+
+③ 案例拆解（建立權威）
+公式：Hook → 案例背景 → 步驟 1-3 → 結果 → CTA
+- 背景：5 個具體數字（年齡/性別/起點數字/時間）
+- 步驟：每步 = 原本動作 → 改後動作 → 第 N 天進度
+- 結果：3 組數字並陳
+
+④ 清單型（衝觸及最易）
+公式：Hook（N 個 X、最後一個 N% 中）→ 項目 1-N → 結尾不總結
+- 項目數 5 個是黃金值
+- 每項 ≤ 12 秒
+- 第 35% 處放 Re-hook：「但接下來這兩個才是真的關鍵」
+- 結尾微互動「打 +N」
+
+⑤ 教程型（衝儲存最高）
+公式：Hook → 材料 → 步驟 → Re-hook → 成果 + CTA
+- 材料必須具體規格數量
+- 每步驟 = 動作 + 為什麼這樣做
+- 第 30% 處 Re-hook：「90% 的人在 X 做錯」
+- CTA 觸發詞 = 教程主題的單字
+
+【Re-hook 機制（5 種結構通用）】
+影片到 30-35% 處觀眾注意力會渙散、必須拋第二個懸念。
+位置：第 30% 處（教程型）或 35% 處（清單型）
+句型：
+- 「但這還不是最關鍵的⋯」
+- 「接下來這一步 99% 的人會做錯⋯」
+- 「結果你知道發生什麼事嗎⋯」
+
+【CTA 3 種類型】
+
+① 微互動（承諾度低）
+觸發詞：「按❤️」「打+1」「留 emoji」
+用途：建立熱度、養粉絲互動慣性
+適合：個人故事影片（不適合硬推產品）
+
+② 時間導向（承諾度中）
+觸發詞：「這週五截止」「前 30 名」「明早 9 點開放」
+用途：FOMO、損失趨避
+適合：有檔期的活動、有名額的課程
+
+③ 價值交換（承諾度高）
+觸發詞：「留言『3』我傳清單」「打『SOP』私訊你」
+用途：收名單、建漏斗
+適合：高轉化導流影片
+
+【CTA 鐵則】
+- 觸發詞 ≤ 3 字、優先單字 / 數字 / emoji
+- 「想要的話留言告訴我」(~0.1%) vs 「留言『3』」(1-3%)、差 30 倍
+- 禁用「點 bio 連結」「私訊我」「想要的話」
+
+【價值交換 CTA 必配兩則自動回覆】
+第一則（兌現 + 打破慣性、120 字內）：
+1. 給承諾物 → [連結]
+2. 一句洞察讓他繼續看第二則
+範例：「攻略來了 → [連結]。但我想說一件事：光有攻略大部分人還是會卡住、原因在第二則。」
+
+第二則（脈絡 + 低門檻 CTA、150 字內）：
+1. 課程/服務名稱 + 合辦方
+2. 一個讓他相信規模的數字
+3. 低門檻行動（免費 + 具體時間 + 名額限制）
+
+【我要請你做的事】
+這是「完整工作流」、會一次跑完 6 個 Step、把你從零帶到「4 支可拍攝的腳本」。
+
+【請逐 Step 提案、我每個 Step 回覆你「OK」或「改 X」之後再進下一步】
+
+═══ Step 1：定位句 ═══
+產出我的「1 句定位句」（不超過 25 字）。
+格式：「[身份] + [幫誰] + [解決什麼問題]」
+範例：「3 億流量操盤手、教你 30 天找到第一個客戶」
+
+═══ Step 2：本月 4 支主題排程 ═══
+依「2 專業 + 1 個人故事 + 1 高轉化」比例排出 4 支主題。
+每支只給「主題一句話」+「類型」、不寫腳本。
+
+═══ Step 3：30 個 Hook ═══
+為 4 支主題、每支按 6 種 Hook 類型各產 5 句、共 30 句。
+每句後標註戒律檢查結果。從 30 句中為每支主題挑 Top 1。
+
+═══ Step 4：完整 30 秒腳本 ═══
+為 4 支主題、各寫 1 支 30 秒腳本。
+每支腳本包含 Hook + 結構主體 + 中段 Re-hook（如適用）。
+不寫 CTA、CTA 在 Step 5 處理。
+
+═══ Step 5：CTA 設計 ═══
+為 4 支腳本各設計 CTA。
+W4 高轉化那支必出兩則自動回覆。
+
+═══ Step 6：拍攝提示卡 ═══
+為 4 支腳本各產出「拍攝提示卡」。
+拍攝提示卡內容：
+- 開頭 Hook 念的情緒（沉重 / 興奮 / 戲謔 / 急迫）
+- 中段節奏（快 / 中 / 慢）
+- 強調字句（要打字幕的地方）
+- B-roll 建議（何處插畫面 / 截圖）
+- 手勢建議（強調哪些重點）
+
+【強制規則】
+✓ 繁體中文台灣口語
+✓ 每 3 句必有具體標記（數字 / 品牌 / 年齡）
+✓ 行為描述 &gt; 感受描述
+✓ 4 支貫穿「同一個 IP 人物」、不跳賽道
+✗ 不寫「賦能 / 賽道 / 私域 / 變現 / 大家好 / 點個讚」
+✗ 觸發詞不寫「想要的話 / 點 bio / 私訊我」
+
+═══════════════════════════════════════════
+★★★ 以下是你要填的條件（請填寫）★★★
+═══════════════════════════════════════════
+
+【我的產業】
+<i>{{請填}}</i>
+
+【我的專業 3 件事】
+<i>{{範例：① 短影音腳本 ② Hook 設計 ③ IG 變現}}</i>
+
+【我的個人故事素材】（1-2 個低谷時刻 + 年份 + 數字）
+<i>{{範例：20 歲接 30 案、淨利百萬、然後做錯一件事}}</i>
+
+【本月主推】（1 個產品 / 服務）
+<i>{{範例：30 天個人品牌訓練營、定價 NT$ 19,800}}</i>
+
+【目標客戶】
+<i>{{範例：23-30 歲、IG 卡 500 粉 3 個月以上、每天滑同行焦慮}}</i>
+
+═══════════════════════════════════════════
+
+請從 Step 1 開始、給我「定位句」3 個候選版本、我選 1 個再進 Step 2。</div></div>
+
+  <div class="callout accent"><b>💼 24 小時行動：</b>① 跑一次完整工作流 → ② 拿 W1 那支拍攝提示卡 → ③ iPhone 拍 + 剪 → ④ 發 IG Reels → ⑤ 截圖貼 LINE 群讓 Elvis 看你的 Hook 過不過關。</div>
+</section>
+
+</div><!-- /deck -->
+
+<div class="nav">
+  <button id="prev">‹</button>
+  <button class="toc-btn" id="tocBtn">目錄</button>
+  <span class="pgnum"><span id="cur">1</span>/<span id="total">30</span></span>
+  <div class="pbar"><i id="pbar"></i></div>
+  <button id="next">›</button>
+</div>
+
+<div class="toc" id="toc">
+  <button class="close" id="tocClose">×</button>
+  <h2>AI 獲客菁英實戰班 v5.1 · 目錄</h2>
+  <ul>
+    <li data-go="1"><span class="pn">01</span>封面</li>
+    <li data-go="2"><span class="pn">02</span>課程地圖</li>
+    <li data-go="3"><span class="pn">03</span>PART 1 · 短影音獲客腳本</li>
+    <li data-go="4"><span class="pn">04</span>1.1 腳本三層架構地圖</li>
+    <li data-go="5"><span class="pn">05</span>1.2 Hook 六種｜爆款驗證版</li>
+    <li data-go="6"><span class="pn">06</span>1.3 CTA 三種 + 自動回覆</li>
+    <li data-go="7"><span class="pn">07</span>1.4 結構 ① PAS 深度</li>
+    <li data-go="8"><span class="pn">08</span>1.5 結構 ② 教育個人故事 深度</li>
+    <li data-go="9"><span class="pn">09</span>1.6 結構 ③ 案例拆解 深度</li>
+    <li data-go="10"><span class="pn">10</span>1.7 結構 ④ 清單型 深度</li>
+    <li data-go="11"><span class="pn">11</span>1.8 結構 ⑤ 教程型 + Re-hook</li>
+    <li data-go="12"><span class="pn">12</span>1.9 月排程｜5 產業深度</li>
+    <li data-go="13"><span class="pn">13</span>1.10 PART 1 完整工作流</li>
+    <li data-go="14"><span class="pn">14</span>PART 2 · AI 廣告創意</li>
+    <li data-go="15"><span class="pn">15</span>2.1 連 MCP 9 步驟</li>
+    <li data-go="16"><span class="pn">16</span>2.2 工具地圖 + 9 風格速覽</li>
+    <li data-go="17"><span class="pn">17</span>2.3 UGC × 3 變體</li>
+    <li data-go="18"><span class="pn">18</span>2.4 Tutorial × 3 變體</li>
+    <li data-go="19"><span class="pn">19</span>2.5 Unboxing × 3 變體</li>
+    <li data-go="20"><span class="pn">20</span>2.6 Hyper Motion × 3 變體</li>
+    <li data-go="21"><span class="pn">21</span>2.7 Product Review × 3 變體</li>
+    <li data-go="22"><span class="pn">22</span>2.8 TV Spot × 3 變體</li>
+    <li data-go="23"><span class="pn">23</span>2.9 Wild Card × 3 變體</li>
+    <li data-go="24"><span class="pn">24</span>2.10 UGC Virtual Try On × 3</li>
+    <li data-go="25"><span class="pn">25</span>2.11 Pro Virtual Try On × 3</li>
+    <li data-go="26"><span class="pn">26</span>PART 3 · 陌生開發</li>
+    <li data-go="27"><span class="pn">27</span>3.1 陌生開發思維 + 三方法</li>
+    <li data-go="28"><span class="pn">28</span>3.2 冷郵件實戰</li>
+    <li data-go="29"><span class="pn">29</span>3.3 冷電話實戰</li>
+    <li data-go="30"><span class="pn">30</span>3.4 現場開發 + 30 天清單</li>
+    <li data-go="31"><span class="pn">31</span>結業 + LINE 陪跑</li>
+    <li data-go="32"><span class="pn">32</span>終頁</li>
+  </ul>
+</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+let cur=0;
+const curEl=document.getElementById('cur');
+const totEl=document.getElementById('total');
+const pbar=document.getElementById('pbar');
+totEl.textContent=total;
+function go(n){cur=Math.max(0,Math.min(total-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===cur));curEl.textContent=cur+1;pbar.style.width=((cur+1)/total*100)+'%';if(location.hash!=='#p'+(cur+1))history.replaceState(null,'','#p'+(cur+1));window.scrollTo({top:0,behavior:'instant'});}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(document.getElementById('toc').classList.contains('open')){if(e.key==='Escape')toggleToc(false);return;}if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);if(e.key==='Home')go(0);if(e.key==='End')go(total-1);if(e.key==='Escape')toggleToc(true);});
+function toggleToc(force){const t=document.getElementById('toc');t.classList.toggle('open',force===undefined?undefined:force);}
+document.getElementById('tocBtn').onclick=()=>toggleToc();
+document.getElementById('tocClose').onclick=()=>toggleToc(false);
+document.querySelectorAll('.toc li').forEach(li=>{li.onclick=()=>{go(parseInt(li.dataset.go)-1);toggleToc(false);};});
+const hash=location.hash.match(/#p(\d+)/);if(hash)go(parseInt(hash[1])-1);
+document.querySelectorAll('.code .copy').forEach(b=>{b.onclick=()=>{const code=b.parentElement;const text=code.innerText.replace(/^Copy\s*[A-Z\s·\-0-9]*\n?/g,'').replace(/^Copy\s*/,'').trim();navigator.clipboard.writeText(text).then(()=>{const o=b.textContent;b.textContent='✓ Copied';setTimeout(()=>b.textContent=o,1200);});};});
+let xs=0;document.addEventListener('touchstart',e=>xs=e.touches[0].clientX);document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-xs;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));});
+</script>
+</body>
+</html>
